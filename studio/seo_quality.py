@@ -877,16 +877,32 @@ def ensure_high_ctr_title(val, t_type, context, idx=0):
             res = f"{res[:82].strip()} #Shorts"
         return res
 
-    # Preserve grounded AI titles that are already rich, in target language, and non-generic!
-    has_bad_cliche = bool(re.search(r'ultimate.*changes everything|untold truth|hidden truth', clean_core, re.I))
-    if clean_core and len(clean_core) >= 38 and not has_bad_cliche and is_target_language(clean_core, context.get("language") or "English"):
+    # Preserve grounded AI / episode titles instead of overwriting with static templates
+    # (Static templates caused duplicate YouTube titles across distinct episodes, hurting reach.)
+    is_placeholder = bool(re.fullmatch(r'(?:episode\s*\d+|tap\s*\d+|tập\s*\d+|untitled|video|short|shorts|test)', clean_core, re.I))
+    min_len = 4 if is_cjk_lang else 12
+    if clean_core and len(clean_core) >= min_len and not is_placeholder:
         res = clean_core
-        if len(res) > 90:
-            cut = res[:90]
+        max_len = 84 if is_short else 92
+        if len(res) > max_len:
+            cut = res[:max_len]
             res = (cut.rsplit(" ", 1)[0] if " " in cut else cut).strip(" |:-–")
         if is_short and "#shorts" not in res.lower():
-            res = f"{res[:82].strip()} #Shorts"
+            res = f"{res} #Shorts"
         return res
+
+    # Dynamic episode-specific fallback when input title is empty/placeholder
+    topic_seed = ""
+    for cand in (primary, series_name, str(context.get("summary") or ""), str(context.get("reference_title") or ""), str(context.get("prompt") or "")):
+        cand_clean = re.sub(r'\s+', ' ', str(cand or "")).strip(" |:-–.,")
+        if len(cand_clean) >= min_len:
+            topic_seed = cand_clean[:78].rsplit(" ", 1)[0] if len(cand_clean) > 78 and " " in cand_clean[:78] else cand_clean[:78]
+            break
+    if not topic_seed:
+        topic_seed = f"Episode {ep_num}" if ep_num else "New Story"
+    if is_short and "#shorts" not in topic_seed.lower():
+        return f"{topic_seed[:82].strip()} #Shorts"
+    return topic_seed.strip(" |:-–")
 
     # Theme detection from prompt
     is_ep2_stoic = any(k in prompt for k in ("buông bỏ", "kỳ vọng", "expectativas", "soltar", "kiểm soát")) or (ep_num == 2 and is_stoic)

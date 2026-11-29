@@ -25,7 +25,7 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT_DIR = Path("d:/STORYBOARD_AI").resolve()
 STUDIO_DIR = ROOT_DIR / "studio"
 DIST_DIR = ROOT_DIR / "dist"
-VERSION = "1.4.3"
+VERSION = "1.4.4"
 RELEASE_NAME = f"Storyboard_AI_Studio_Pro_v{VERSION}"
 TARGET_DIR = DIST_DIR / RELEASE_NAME
 
@@ -361,13 +361,13 @@ def create_release_archive():
         "size_bytes": file_size,
         "sha256": sha256,
         "release_notes": [
-            "Sua triet de loi ChatGPT Web mo duoc trinh duyet nhung khong ket noi duoc tren may khac (tich hop pure-Python WebSocket CDP khong phu thuoc thu vien ngoai + --remote-allow-origins=*).",
-            "Bo sung websockets>=12.0 vao requirements.txt.",
-            "Bo toan bo duong dan cung o D:, mo Chrome truc tiep bang Popen on dinh tren moi may.",
+            "Chong trung lap tieu de YouTube: Go bo hoan toan viec ghi de tieu de mau co dinh trong seo_quality.py, bao toan 100% tieu de rieng theo tung tap phim.",
+            "Siet thoi luong trich xuat YouTube Shorts toi da <= 55 giay (shorts_extractor.py) de toi uu giu chan nguoi xem va Shorts Feed.",
+            "Tich hop pure-Python WebSocket CDP + --remote-allow-origins=* cho ChatGPT Web tren moi may.",
             "Bo sung day du FlowKit + Tro Ly AI Kich Ban Da Ngon Ngu & Kich ban dai 5-15 phut."
         ],
         "changelog": [
-            "v1.4.3 - 2026-11-28: Sua triet de loi ket noi ChatGPT Web CDP tren may khac."
+            "v1.4.4 - 2026-11-29: Chong trung tieu de YouTube gay bop view & siet thoi luong Shorts <= 55s."
         ]
     }
     manifest_path = DIST_DIR / "latest.json"

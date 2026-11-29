@@ -228,7 +228,7 @@ def generate_episode_short(
     # Determine start & duration
     if custom_start is not None and custom_duration is not None:
         start_sec = max(0.0, float(custom_start))
-        dur_sec = min(58.0, float(custom_duration))
+        dur_sec = min(55.0, float(custom_duration))
     else:
         start_sec, dur_sec = find_climax_timing(ep_dir, full_dur)
 
