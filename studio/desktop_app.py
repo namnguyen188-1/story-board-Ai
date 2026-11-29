@@ -178,7 +178,7 @@ def run_qt6_desktop(url: str = URL):
         app = QApplication(sys.argv)
 
     app.setApplicationName("Storyboard AI Studio Pro")
-    app.setApplicationDisplayName("🎬 Storyboard AI Studio Pro - Native Qt6 Edition")
+    app.setApplicationDisplayName("Storyboard AI Studio Pro")
 
     if ICON_PATH.is_file():
         app.setWindowIcon(QIcon(str(ICON_PATH)))
@@ -204,7 +204,7 @@ def run_qt6_desktop(url: str = URL):
     class StudioMainWindow(QMainWindow):
         def __init__(self):
             super().__init__()
-            self.setWindowTitle("🎬 Storyboard AI Studio Pro - Native Desktop Edition")
+            self.setWindowTitle("")
             if ICON_PATH.is_file():
                 self.setWindowIcon(QIcon(str(ICON_PATH)))
 

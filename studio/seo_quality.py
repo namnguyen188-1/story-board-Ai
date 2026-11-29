@@ -1259,14 +1259,18 @@ def check_metadata(title, description, tags, primary_keyword, chapters, pinned_c
             'detail': detail
         }
 
-    # 1. Title Length & CTR Range (45-95 chars ideal)
+    # 1. Title Length & CTR Range (Shorts: 30-65 chars ideal; Long-form: 45-95 chars ideal)
     t_len = len(title)
-    if 45 <= t_len <= 95:
+    is_shorts_title = bool(re.search(r'#shorts?\b', title, re.IGNORECASE))
+    if is_shorts_title and 30 <= t_len <= 65:
+        t_score = 20
+        t_detail = f'{t_len}/100 ký tự (Chuẩn CTR Shorts 30-65 ký tự)'
+    elif (not is_shorts_title) and 45 <= t_len <= 95:
         t_score = 20
         t_detail = f'{t_len}/100 ký tự (Chuẩn CTR 45-95 ký tự)'
     elif 25 <= t_len <= 100:
         t_score = 12
-        t_detail = f'{t_len}/100 ký tự (Nên đặt 45-95 ký tự)'
+        t_detail = f'{t_len}/100 ký tự (Nên đặt 30-65 cho Shorts hoặc 45-95 cho video dài)'
     else:
         t_score = 0
         t_detail = f'{t_len}/100 ký tự (Quá ngắn hoặc vượt giới hạn)'

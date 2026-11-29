@@ -326,8 +326,8 @@ def boot_once():
         account = active_account()
         has_chrome = bool(connection_check(account["id"]).get("connected") and _pid_browser_for_account(account))
         if not has_chrome:
-            print("[AUTO_FLOW] Tự động bật Chrome Google Flow ngầm khi mở Studio...", flush=True)
-            ensure_ready("auto", allow_open=True, account=account)
+            # Lazy-open: only launch Google Flow Chrome when a job actually needs it or user clicks Login.
+            ensure_ready("auto", allow_open=False, account=account)
         else:
             ensure_ready("auto", allow_open=False, account=account)
     except Exception as exc:

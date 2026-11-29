@@ -23,6 +23,9 @@ studio/productions/
 studio/runtime/
 studio/scratch/
 studio/flow_accounts/
+studio/dreamina_accounts/
+profiles/dreamina_accounts/
+profiles/dreamina_chrome_*/
 studio/voice_previews/
 studio/inbox/
 studio/.venv/
@@ -52,6 +55,7 @@ Chatbot_Studio/
 dist/
 dist_package/
 *.exe
+!studio/bin/dreamina-canvas.exe
 *.dll
 *.so
 *.dylib

@@ -2355,6 +2355,13 @@ class StudioRequestHandler(http.server.BaseHTTPRequestHandler):
             except Exception as exc:
                 return self.end_json({"online": False, "logged_in": False, "error": str(exc)}, 200)
 
+        elif path in ("/api/dreamina/status", "/api/dreamina/check"):
+            try:
+                import dreamina_provider
+                return self.end_json(dreamina_provider.get_dreamina_ui_status())
+            except Exception as exc:
+                return self.end_json({"installed": False, "logged_in": False, "error": str(exc)}, 200)
+
         elif path == "/api/voices":
 
             from studio_voices import VOICES_BY_REGION, get_voices_for_region, VOICES
@@ -3541,22 +3548,28 @@ class StudioRequestHandler(http.server.BaseHTTPRequestHandler):
 
                 <p style="color:#64748b;font-size:0.8rem;">Cửa sổ này sẽ tự đóng trong giây lát...</p>
 
-                <button class="btn" onclick="window.close()">Đóng Ngay</button>
+                <button class="btn" onclick="finishAuth()">Quay Lại Studio</button>
 
                 </div>
 
                 <script>
 
+                  function finishAuth() {{
+                    try {{
+                      if (window.opener) {{
+                        window.opener.postMessage({{ type: 'YOUTUBE_AUTH_SUCCESS', channel_id: '{ch_id}', name: '{ch_name}' }}, '*');
+                        window.close();
+                        return;
+                      }}
+                    }} catch(e){{}}
+                    window.location.href = '/';
+                  }}
+
                   try {{
-
                     if (window.opener) {{
-
                       window.opener.postMessage({{ type: 'YOUTUBE_AUTH_SUCCESS', channel_id: '{ch_id}', name: '{ch_name}' }}, '*');
-
-                      setTimeout(function(){{ window.close(); }}, 1800);
-
                     }}
-
+                    setTimeout(finishAuth, 1600);
                   }} catch(e){{}}
 
                 </script>
@@ -3981,6 +3994,49 @@ class StudioRequestHandler(http.server.BaseHTTPRequestHandler):
                 return self.end_json(chatgpt_account_manager.get_chatgpt_ui_status())
             except Exception as exc:
                 return self.end_json({"success": False, "error": str(exc)}, 500)
+
+        if path == "/api/dreamina/login":
+            try:
+                import dreamina_provider
+                prof = str(body.get("profile") or "").strip() if isinstance(body, dict) else ""
+                force = bool(body.get("force", True)) if isinstance(body, dict) else True
+                return self.end_json(dreamina_provider.start_dreamina_login(profile=prof or None, force=force))
+            except Exception as exc:
+                return self.end_json({"success": False, "error": str(exc)}, 500)
+
+        if path == "/api/dreamina/add_account":
+            try:
+                import dreamina_provider
+                return self.end_json(dreamina_provider.add_dreamina_account_ui())
+            except Exception as exc:
+                return self.end_json({"success": False, "error": str(exc)}, 500)
+
+        if path == "/api/dreamina/select_account":
+            try:
+                import dreamina_provider
+                prof = str(body.get("profile") or body.get("account_id") or "") if isinstance(body, dict) else ""
+                return self.end_json(dreamina_provider.select_dreamina_account_ui(prof))
+            except Exception as exc:
+                return self.end_json({"success": False, "error": str(exc)}, 500)
+
+        if path == "/api/dreamina/delete_account":
+            with job_lock:
+                if job_status["running"]:
+                    return self.end_json({"success": False, "error": "Không thể xóa tài khoản khi phim đang sản xuất."}, 409)
+            try:
+                import dreamina_provider
+                prof = str(body.get("profile") or body.get("account_id") or "") if isinstance(body, dict) else ""
+                return self.end_json(dreamina_provider.delete_dreamina_account_ui(prof))
+            except Exception as exc:
+                return self.end_json({"success": False, "error": str(exc)}, 500)
+
+        if path in ("/api/dreamina/status", "/api/dreamina/check"):
+            try:
+                import importlib, dreamina_provider
+                importlib.reload(dreamina_provider)
+                return self.end_json(dreamina_provider.get_dreamina_ui_status())
+            except Exception as exc:
+                return self.end_json({"installed": False, "logged_in": False, "error": str(exc)}, 500)
 
         if path in ("/api/chatgpt/lock", "/api/chatgpt/minimize"):
             try:
@@ -8453,6 +8509,8 @@ class StudioRequestHandler(http.server.BaseHTTPRequestHandler):
 
             candidate_thumbs = [
 
+                ep_dir / "thumbnail_shorts.jpg",
+
                 ep_dir / "thumbnail_seo.jpg",
 
                 ep_dir / "thumbnail.jpg",
@@ -8854,16 +8912,16 @@ def _resolve_preview_media_path(file_path: Path, query: dict) -> Path:
             cmd = [
                 "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
                 "-i", str(file_path),
-                "-vf", "scale='min(854,iw)':-2",
-                "-c:v", "libvpx", "-deadline", "realtime", "-cpu-used", "8", "-b:v", "900k",
-                "-c:a", "libopus", "-b:a", "96k",
+                "-vf", "scale='min(640,iw)':-2",
+                "-c:v", "libvpx", "-deadline", "realtime", "-cpu-used", "16", "-threads", "0", "-b:v", "650k",
+                "-c:a", "libopus", "-b:a", "64k",
                 str(tmp_webm),
             ]
             proc = subprocess.run(
                 cmd,
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
-                timeout=120,
+                timeout=360,
                 creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             )
             if proc.returncode == 0 and tmp_webm.is_file() and tmp_webm.stat().st_size > 1024:

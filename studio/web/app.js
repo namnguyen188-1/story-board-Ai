@@ -5301,6 +5301,39 @@ function setupEventHandlers() {
 
 
   
+  const btnCleanPrompt = document.getElementById("btnCleanPrompt");
+  if (btnCleanPrompt) {
+    btnCleanPrompt.addEventListener("click", () => {
+      if (!el.inPrompt) return;
+      const raw = el.inPrompt.value || "";
+      if (!raw.trim()) {
+        if (typeof showToast === "function") showToast("Ô nội dung đang trống.", "info");
+        return;
+      }
+      const cleanedLines = [];
+      for (let line of raw.split(/\r?\n/)) {
+        const s = line.trim();
+        if (!s) {
+          if (cleanedLines.length && cleanedLines[cleanedLines.length - 1] !== "") cleanedLines.push("");
+          continue;
+        }
+        // Bỏ lời chào / hỏi đáp của AI và mẹo dựng video ngoài kịch bản
+        if (/^(dưới đây là|bạn thấy phần|mẹo nhỏ khi dựng|tách thành chuỗi|giữ nhịp thở)/i.test(s)) continue;
+        // Bỏ dòng dịch nghĩa tiếng Việt trong ngoặc
+        if (/^\(?\s*dịch nghĩa\s*:/i.test(s)) continue;
+        // Bỏ markdown link [text](https://...) -> giữ lại hoặc bỏ hẳn nếu là link studio.youtube
+        let cleanLine = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, (_, txt, url) =>
+          /studio\.youtube\.com/i.test(url) ? "" : txt
+        );
+        cleanLine = cleanLine.replace(/https?:\/\/studio\.youtube\.com\/\S+/gi, "").trim();
+        if (cleanLine) cleanedLines.push(cleanLine);
+      }
+      const out = cleanedLines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+      el.inPrompt.value = out;
+      if (typeof showToast === "function") showToast("🧹 Đã lọc sạch lời chào AI, link và phần dịch thừa!");
+    });
+  }
+
   const btnSuggestIdea = document.getElementById("btnSuggestIdea");
   if (btnSuggestIdea) {
     let _suggestIdx = 0;
@@ -5536,10 +5569,8 @@ function setupEventHandlers() {
         data.accounts.forEach((a) => {
           const opt = document.createElement("option");
           opt.value = a.id || "";
-          const emailPart = a.email ? ` (${a.email})` : "";
-          const cooling = Number(a.cooldown_until || 0) > nowSec;
-          const stIcon = cooling ? "⏳ Giới hạn" : (a.logged_in ? "🟢 Sẵn sàng" : "⚪ Chưa đăng nhập");
-          opt.textContent = `${a.label || a.id}${emailPart} — ${stIcon}`;
+          const emailOnly = String(a.email || "").trim();
+          opt.textContent = emailOnly || a.label || a.id || "Tài khoản";
           sel.appendChild(opt);
         });
         if (prev && Array.from(sel.options).some((o) => o.value === prev)) {
@@ -5770,6 +5801,192 @@ function setupEventHandlers() {
   setInterval(refreshAutoFlowStatus, 30000);
   refreshChatGptStatus();
   setInterval(refreshChatGptStatus, 30000);
+
+  async function refreshDreaminaStatus() {
+    const statusBox = document.getElementById("dreaminaAccountStatus");
+    const badge = document.getElementById("dreaminaLiveStatusBadge");
+    const sel = document.getElementById("dreaminaAccountSelect");
+    try {
+      const res = await fetch("/api/dreamina/status");
+      const data = await res.json();
+      if (badge) {
+        badge.textContent = data.badge || (data.logged_in ? "🟢 Sẵn sàng" : "Chưa đăng nhập");
+        badge.style.background = data.logged_in ? "rgba(16,185,129,0.15)" : "rgba(148,163,184,0.15)";
+        badge.style.color = data.logged_in ? "#10b981" : "#94a3b8";
+        badge.style.borderColor = data.logged_in ? "rgba(16,185,129,0.3)" : "rgba(148,163,184,0.3)";
+      }
+      if (sel && Array.isArray(data.accounts) && document.activeElement !== sel) {
+        const prev = data.active_profile || sel.value;
+        sel.replaceChildren();
+        data.accounts.forEach((a) => {
+          const opt = document.createElement("option");
+          opt.value = a.profile || a.id || "default";
+          opt.textContent = a.label || a.display_name || a.profile || "default";
+          sel.appendChild(opt);
+        });
+        if (prev && Array.from(sel.options).some((o) => o.value === prev)) {
+          sel.value = prev;
+        }
+      }
+      if (statusBox) {
+        if (data.pending_auth && data.pending_auth.verification_url) {
+          statusBox.style.display = "block";
+          const code = data.pending_auth.user_code || "";
+          const url = data.pending_auth.verification_url;
+          statusBox.innerHTML = `⏳ Chờ xác nhận (<b>${code}</b>): <a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;text-decoration:underline;">Mở link đăng nhập</a>`;
+        } else {
+          statusBox.style.display = "none";
+          statusBox.textContent = "";
+        }
+      }
+      return data;
+    } catch (e) {
+      if (badge) badge.textContent = "Lỗi CLI";
+    }
+  }
+
+  let _dreaminaPollTimer = null;
+  function _watchDreaminaLoginCompletion(targetProfile, verifyUrl, userCode) {
+    if (_dreaminaPollTimer) clearInterval(_dreaminaPollTimer);
+    const statusBox = document.getElementById("dreaminaAccountStatus");
+    if (statusBox && verifyUrl) {
+      statusBox.style.display = "block";
+      statusBox.innerHTML = `⏳ Đang chờ đăng nhập <b>${targetProfile}</b> (Mã: <b>${userCode || ""}</b>) — <a href="${verifyUrl}" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;text-decoration:underline;">Mở link (hoặc Tab ẩn danh)</a>`;
+    }
+    _dreaminaPollTimer = setInterval(async () => {
+      const st = await refreshDreaminaStatus();
+      if (!st || !Array.isArray(st.accounts)) return;
+      const acc = st.accounts.find((a) => a.profile === targetProfile);
+      if (acc && acc.logged_in) {
+        clearInterval(_dreaminaPollTimer);
+        _dreaminaPollTimer = null;
+        if (statusBox) {
+          statusBox.style.display = "none";
+          statusBox.textContent = "";
+        }
+        if (typeof showToast === "function") {
+          showToast(`✓ Đã đăng nhập Dreamina (${acc.display_name || targetProfile})!`);
+        }
+      }
+    }, 2500);
+    setTimeout(() => {
+      if (_dreaminaPollTimer) {
+        clearInterval(_dreaminaPollTimer);
+        _dreaminaPollTimer = null;
+      }
+    }, 300000);
+  }
+
+  const btnDreaminaLogin = document.getElementById("btnDreaminaLogin");
+  if (btnDreaminaLogin) {
+    btnDreaminaLogin.addEventListener("click", async () => {
+      const sel = document.getElementById("dreaminaAccountSelect");
+      const profile = sel ? sel.value : "default";
+      let authWin = null;
+      try { authWin = window.open("about:blank", "_blank", "width=560,height=740"); } catch (e) {}
+      try {
+        const res = await fetch("/api/dreamina/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ profile, force: true }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          if (authWin && !authWin.closed) authWin.close();
+          if (typeof showToast === "function") showToast("⚠️ " + (data.error || "Lỗi đăng nhập Dreamina"), "error");
+          return;
+        }
+        await refreshDreaminaStatus();
+        if (data.verification_url) {
+          if (authWin && !authWin.closed) {
+            authWin.location.href = data.verification_url;
+          } else {
+            try { window.open(data.verification_url, "_blank", "width=560,height=740"); } catch (e) {}
+          }
+          _watchDreaminaLoginCompletion(data.profile || profile, data.verification_url, data.user_code);
+        } else if (authWin && !authWin.closed) {
+          authWin.close();
+        }
+        if (typeof showToast === "function") showToast(data.message || "Đã mở trang đăng nhập Dreamina.");
+      } catch (err) {
+        if (authWin && !authWin.closed) authWin.close();
+        if (typeof showToast === "function") showToast("⚠️ Lỗi Dreamina: " + err.message, "error");
+      }
+    });
+  }
+
+  const btnDreaminaAddAccount = document.getElementById("btnDreaminaAddAccount");
+  if (btnDreaminaAddAccount) {
+    btnDreaminaAddAccount.addEventListener("click", async () => {
+      let authWin = null;
+      try { authWin = window.open("about:blank", "_blank", "width=560,height=740"); } catch (e) {}
+      try {
+        const res = await fetch("/api/dreamina/add_account", { method: "POST" });
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          if (authWin && !authWin.closed) authWin.close();
+          if (typeof showToast === "function") showToast("⚠️ " + (data.error || "Không thêm được TK Dreamina"), "error");
+          return;
+        }
+        await refreshDreaminaStatus();
+        if (data.verification_url) {
+          if (authWin && !authWin.closed) {
+            authWin.location.href = data.verification_url;
+          } else {
+            try { window.open(data.verification_url, "_blank", "width=560,height=740"); } catch (e) {}
+          }
+          _watchDreaminaLoginCompletion(data.profile || "acc2", data.verification_url, data.user_code);
+        } else if (authWin && !authWin.closed) {
+          authWin.close();
+        }
+        if (typeof showToast === "function") showToast(data.message || "Đã tạo hồ sơ Dreamina mới.");
+      } catch (err) {
+        if (authWin && !authWin.closed) authWin.close();
+        if (typeof showToast === "function") showToast("⚠️ Lỗi Dreamina: " + err.message, "error");
+      }
+    });
+  }
+
+  const dreaminaSel = document.getElementById("dreaminaAccountSelect");
+  if (dreaminaSel) {
+    dreaminaSel.addEventListener("change", async () => {
+      try {
+        const res = await fetch("/api/dreamina/select_account", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ profile: dreaminaSel.value }),
+        });
+        const data = await res.json();
+        await refreshDreaminaStatus();
+        if (data.success && typeof showToast === "function") {
+          showToast(data.message || `Đã chọn ${dreaminaSel.value}`);
+        }
+      } catch (err) {}
+    });
+  }
+
+  const btnDreaminaDelete = document.getElementById("btnDreaminaDeleteAccount");
+  if (btnDreaminaDelete) {
+    btnDreaminaDelete.addEventListener("click", async () => {
+      const sel = document.getElementById("dreaminaAccountSelect");
+      const profile = sel ? sel.value : "default";
+      const label = sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].textContent : profile;
+      if (!window.confirm(`Đăng xuất / xóa hồ sơ Dreamina "${label}"?`)) return;
+      try {
+        const res = await fetch("/api/dreamina/delete_account", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ profile }),
+        });
+        const data = await res.json();
+        await refreshDreaminaStatus();
+        if (typeof showToast === "function") showToast(data.message || "Đã xóa hồ sơ Dreamina.");
+      } catch (err) {}
+    });
+  }
+
+  refreshDreaminaStatus();
+  setInterval(refreshDreaminaStatus, 30000);
 
   // FlowKit Settings Event Handlers
   const btnFkLogin = document.getElementById("btnFlowKitOpenLogin");
@@ -10506,9 +10723,8 @@ async function refreshAutoFlowStatus() {
       data.accounts.forEach((a) => {
         const opt = document.createElement("option");
         opt.value = a.id || "";
-        const emailPart = a.email ? ` (${a.email})` : "";
-        const stIcon = a.logged_in ? "🟢 Sẵn sàng" : "🟡 Chờ đăng nhập";
-        opt.textContent = `${a.name || a.id}${emailPart} — ${stIcon}`;
+        const emailOnly = String(a.email || "").trim();
+        opt.textContent = emailOnly || a.name || a.id || "Tài khoản";
         flowSel.appendChild(opt);
       });
       if (prev && Array.from(flowSel.options).some((o) => o.value === prev)) {
@@ -16348,13 +16564,12 @@ function playEpisodeVideo() {
 
 
       if (el.videoEmptyState) el.videoEmptyState.style.display = "flex";
-
-
-
-      if (el.cinemaVideo) el.cinemaVideo.style.display = "none";
-
-
-
+      if (el.cinemaVideo) {
+        el.cinemaVideo.pause();
+        el.cinemaVideo.removeAttribute("src");
+        el.cinemaVideo.load();
+        el.cinemaVideo.style.display = "none";
+      }
       if (el.playerTitle) el.playerTitle.textContent = "Chưa có video thành phẩm";
 
 
@@ -16934,9 +17149,20 @@ function setVideoSource(url, title, posterUrl = null, autoPlay = false) {
         el.cinemaVideo.removeAttribute("poster");
       }
 
+      el.cinemaVideo.onerror = function () {
+        el.cinemaVideo.style.display = "none";
+        el.cinemaVideo.removeAttribute("src");
+        if (el.videoEmptyState) el.videoEmptyState.style.display = "flex";
+        updatePlayOverlay(false);
+        updatePlaybackStatus(false);
+      };
+
+      el.cinemaVideo.preload = autoPlay ? "auto" : "none";
       el.cinemaVideo.src = playableUrl;
 
-      el.cinemaVideo.load();
+      if (autoPlay) {
+        el.cinemaVideo.load();
+      }
 
       el.cinemaVideo.muted = false;
 
@@ -28490,16 +28716,29 @@ window.fetchChannelPlaylists = fetchChannelPlaylists;
 
 
 window.reauthYouTubeChannel = async function (channelId) {
+  const w = 620, h = 720;
+  const left = (screen.width - w) / 2;
+  const top = (screen.height - h) / 2;
+  // Open popup synchronously inside user click gesture so browser never blocks it
+  let authWindow = null;
+  try {
+    authWindow = window.open("about:blank", "GoogleOAuthReauth", `width=${w},height=${h},top=${top},left=${left}`);
+  } catch (e) {}
+
   try {
     const res = await fetch(`/api/youtube/auth_url?channel_id=${encodeURIComponent(channelId)}`);
     const data = await res.json();
     if (!data.ok || !data.auth_url) {
+      if (authWindow && !authWindow.closed) try { authWindow.close(); } catch (e) {}
       throw new Error(data.error || "Không thể tạo liên kết xác thực Google.");
     }
-    const w = 620, h = 720;
-    const left = (screen.width - w) / 2;
-    const top = (screen.height - h) / 2;
-    const authWindow = window.open(data.auth_url, "GoogleOAuthReauth", `width=${w},height=${h},top=${top},left=${left}`);
+    if (authWindow && !authWindow.closed) {
+      authWindow.location.href = data.auth_url;
+      try { authWindow.focus(); } catch (e) {}
+    } else {
+      window.location.href = data.auth_url;
+      return;
+    }
     showToast("🔑 Đang mở cửa sổ ủy quyền Google...", "info");
 
     const onReauthMsg = async (event) => {
@@ -28772,7 +29011,7 @@ function renderYouTubeChannelCards(channels, activeId) {
 
 
 
-      <div style="display:grid;grid-template-columns:minmax(200px, 1fr) 115px 175px;gap:8px;align-items:center;padding:7px 12px;background:#090d16;border-radius:8px;border:1px solid ${isAct ? 'rgba(239,68,68,0.55)' : '#1e293b'};min-height:44px;box-sizing:border-box;">
+      <div style="display:grid;grid-template-columns:minmax(180px, 1fr) 108px 155px;gap:6px;align-items:center;padding:5px 9px;background:#090d16;border-radius:8px;border:1px solid ${isAct ? 'rgba(239,68,68,0.55)' : '#1e293b'};min-height:36px;box-sizing:border-box;">
 
 
 
@@ -28788,7 +29027,7 @@ function renderYouTubeChannelCards(channels, activeId) {
 
 
 
-            <img src="${escapeHtml(avatar)}" onerror="this.src='assets/storyboard_ai_icon.png'" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1.5px solid ${isAct ? '#ef4444' : '#334155'};display:block;">
+            <img src="${escapeHtml(avatar)}" onerror="this.src='assets/storyboard_ai_icon.png'" style="width:26px;height:26px;border-radius:50%;object-fit:cover;border:1.5px solid ${isAct ? '#ef4444' : '#334155'};display:block;">
 
 
 
@@ -28836,7 +29075,7 @@ function renderYouTubeChannelCards(channels, activeId) {
 
 
 
-              <span style="color:#cbd5e1;">${escapeHtml(handle)}</span> &bull; <strong style="color:#fca5a5;">${escapeHtml(subs)}</strong> &bull; <span style="font-family:monospace;color:#64748b;font-size:0.65rem;">${escapeHtml(ch.id)}</span>
+              <span style="color:#cbd5e1;">${escapeHtml(handle)}</span> &bull; <strong style="color:#fca5a5;">${escapeHtml(subs)}</strong>
 
 
 
@@ -28860,7 +29099,7 @@ function renderYouTubeChannelCards(channels, activeId) {
 
 
 
-        <select onchange="updateYouTubeChannelPrivacy('${escapeHtml(ch.id)}', this.value)" style="width:115px;height:28px;box-sizing:border-box;background:#0b1329;color:#e2e8f0;border:1px solid #334155;border-radius:5px;padding:2px 6px;font-size:0.68rem;cursor:pointer;" title="Chế độ bảo mật khi đăng video">
+        <select onchange="updateYouTubeChannelPrivacy('${escapeHtml(ch.id)}', this.value)" style="width:108px;height:24px !important;min-height:24px !important;box-sizing:border-box;background:#0b1329;color:#e2e8f0;border:1px solid #334155;border-radius:6px;padding:0 5px !important;font-size:0.65rem !important;cursor:pointer;" title="Chế độ bảo mật khi đăng video">
 
 
 
@@ -28888,7 +29127,7 @@ function renderYouTubeChannelCards(channels, activeId) {
 
 
 
-        <div style="display:flex;align-items:center;justify-content:center;gap:6px;width:175px;box-sizing:border-box;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:4px;width:155px;box-sizing:border-box;">
 
 
 
@@ -30744,86 +30983,32 @@ window.startOAuthFlow = async function () {
 
 
 
+  // Open popup synchronously inside user click gesture so browser never blocks it
+  const windowName = "youtube_oauth_" + Date.now();
+  let authWindow = null;
   try {
+    authWindow = window.open(
+      "about:blank",
+      windowName,
+      "width=580,height=740,menubar=no,toolbar=no,status=no,resizable=yes,scrollbars=yes"
+    );
+  } catch (e) {}
 
-
-
+  try {
     const res = await fetch("/api/youtube/auth_url");
-
-
-
     const data = await res.json();
-
-
-
     if (!data.ok) {
-
-
-
+      if (authWindow && !authWindow.closed) try { authWindow.close(); } catch (e) {}
       throw new Error(data.error || "Chưa thiết lập Google OAuth credentials.");
-
-
-
     }
 
-
-
-
-
-
-
-    const windowName = "youtube_oauth_" + Date.now();
-
-
-
-    const authWindow = window.open(
-
-
-
-      data.auth_url,
-
-
-
-      windowName,
-
-
-
-      "width=580,height=740,menubar=no,toolbar=no,status=no,resizable=yes,scrollbars=yes"
-
-
-
-    );
-
-
-
-
-
-
-
-    if (!authWindow || authWindow.closed || typeof authWindow.closed === "undefined") {
-
-
-
-      showToast("⚠️ Trình duyệt chặn popup! Đang mở trên tab mới...", "warning");
-
-
-
-      window.open(data.auth_url, "_blank");
-
-
-
-    } else {
-
-
-
+    if (authWindow && !authWindow.closed) {
+      authWindow.location.href = data.auth_url;
       try { authWindow.focus(); } catch (e) {}
-
-
-
       showToast("Đang mở cửa sổ chọn tài khoản Google để kết nối kênh mới...", "info");
-
-
-
+    } else {
+      window.location.href = data.auth_url;
+      return;
     }
 
 

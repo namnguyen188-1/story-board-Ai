@@ -476,24 +476,29 @@ class VideoWorkflowAndNoSpamE2ETests(unittest.TestCase):
                  patch.object(chatgpt_browser, "_is_port_alive", side_effect=[False, True, False, True]), \
                  patch.object(chatgpt_browser, "_hide_chatgpt_window") as m_hide, \
                  patch.object(chatgpt_browser, "_force_show_chatgpt_window") as m_show, \
+                 patch.object(subprocess, "Popen") as m_popen, \
                  patch.object(subprocess, "run"), \
                  patch("time.sleep"):
                 res_hidden = chatgpt_browser.open_chatgpt_browser(show=False)
-                bat_hidden = bat.read_text(encoding="utf-8")
+                hidden_args = m_popen.call_args_list[0].args[0]
+                hidden_flags = m_popen.call_args_list[0].kwargs.get("creationflags", 0)
                 self.assertTrue(res_hidden.get("hidden"), res_hidden)
-                self.assertIn('start "" /min', bat_hidden)
-                self.assertIn("--window-position=-32000,-32000", bat_hidden)
-                self.assertIn("--disable-background-timer-throttling", bat_hidden)
+                self.assertIn("--window-position=-32000,-32000", hidden_args)
+                self.assertIn("--disable-background-timer-throttling", hidden_args)
+                self.assertIn("--remote-allow-origins=*", hidden_args)
+                if os.name == "nt":
+                    self.assertEqual(hidden_flags, 0x08000000)
                 self.assertGreaterEqual(m_hide.call_count, 1)
                 self.assertEqual(m_show.call_count, 0)
 
                 m_hide.reset_mock()
                 m_show.reset_mock()
                 res_vis = chatgpt_browser.open_chatgpt_browser(show=True)
-                bat_vis = bat.read_text(encoding="utf-8")
+                vis_args = m_popen.call_args_list[1].args[0]
+                vis_flags = m_popen.call_args_list[1].kwargs.get("creationflags", 0)
                 self.assertFalse(res_vis.get("hidden"), res_vis)
-                self.assertNotIn('start "" /min', bat_vis)
-                self.assertIn("--window-position=120,80", bat_vis)
+                self.assertIn("--window-position=120,80", vis_args)
+                self.assertEqual(vis_flags, 0)
                 self.assertEqual(m_show.call_count, 1)
                 self.assertEqual(m_hide.call_count, 0)
 

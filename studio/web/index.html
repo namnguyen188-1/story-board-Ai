@@ -62,7 +62,7 @@
 
 
 
-  <link rel="stylesheet" href="style.css?v=20261127_chat_lang">
+  <link rel="stylesheet" href="style.css?v=20261129_rounded_ui2">
 
 
 
@@ -2470,7 +2470,7 @@
 
 
 
-        <span class="brand-tag" id="appBrandTag">v1.3.19 STUDIO</span>
+        <span class="brand-tag" id="appBrandTag">v1.4.5 STUDIO</span>
 
 
 
@@ -4530,7 +4530,7 @@
 
             <div style="display:flex;align-items:center;gap:6px;">
               <button type="button" id="btnOpenAssistantChat" class="btn-assistant-inline" onclick="window.openAssistantChat && window.openAssistantChat()" title="Mở Chat AI (9router :20128) gợi ý ý tưởng & sửa kịch bản">💬 Chat AI</button>
-              <span class="prompt-tip" id="promptTip">Chọn mẫu nhanh:</span>
+              <span class="prompt-tip" id="promptTip" style="display:none;"></span>
             </div>
 
 
@@ -4731,14 +4731,15 @@
 
 
 
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:3px;">
-              <label for="inPrompt" id="inPromptLabel" style="margin-bottom:0;font-size:0.75rem;font-weight:600;color:#cbd5e1;">Nội Dung</label>
-              <div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
-                <button type="button" class="btn btn-secondary btn-xs" id="btnImportScript" style="display:inline-flex;align-items:center;gap:3px;padding:2px 6px;font-size:0.65rem;color:#38bdf8;border-color:rgba(56,189,248,0.4);cursor:pointer;white-space:nowrap;flex-shrink:0;" title="Tải file kịch bản TXT từ máy tính">📁 File .txt</button>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:4px;">
+              <label for="inPrompt" id="inPromptLabel" style="margin-bottom:0;font-size:0.74rem;font-weight:600;color:#cbd5e1;">Nội Dung</label>
+              <div style="display:flex;gap:3px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
+                <button type="button" class="btn btn-secondary btn-xs" id="btnImportScript" style="display:inline-flex;align-items:center;gap:2px;padding:2px 5px;font-size:0.62rem;color:#38bdf8;border-color:rgba(56,189,248,0.4);cursor:pointer;white-space:nowrap;flex-shrink:0;" title="Tải file kịch bản TXT từ máy tính">📁 .txt</button>
                 <input type="file" id="fileScriptInput" accept=".txt,.json,.md" style="display:none;" />
-                <button type="button" class="btn btn-secondary btn-xs" id="btnSuggestIdea" style="display:inline-flex;align-items:center;gap:2px;padding:2px 6px;font-size:0.65rem;color:#f59e0b;border-color:rgba(245,158,11,0.4);cursor:pointer;white-space:nowrap;flex-shrink:0;" title="Gợi ý cốt truyện triệu view chuẩn thể loại">✨ Gợi ý</button>
-                <button type="button" class="btn btn-secondary btn-xs" id="btnOpenCompetitorModal" onclick="openCompetitorModal()" style="display:inline-flex;align-items:center;gap:2px;padding:2px 6px;font-size:0.65rem;color:#38bdf8;border-color:rgba(56,189,248,0.4);cursor:pointer;white-space:nowrap;flex-shrink:0;" title="Quét toàn bộ video đối thủ & chọn tập">🎯 Đối thủ</button>
-                <button type="button" class="btn btn-secondary btn-xs" id="btnAnalyzeLink" style="display:none;padding:2px 6px;font-size:0.65rem;color:#818cf8;border-color:rgba(99,102,241,0.4);white-space:nowrap;flex-shrink:0;" title="Quét video YouTube">⚡ Quét Link</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btnSuggestIdea" style="display:inline-flex;align-items:center;gap:2px;padding:2px 5px;font-size:0.62rem;color:#f59e0b;border-color:rgba(245,158,11,0.4);cursor:pointer;white-space:nowrap;flex-shrink:0;" title="Gợi ý cốt truyện triệu view chuẩn thể loại">✨ Gợi ý</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btnCleanPrompt" style="display:inline-flex;align-items:center;gap:2px;padding:2px 5px;font-size:0.62rem;color:#10b981;border-color:rgba(16,185,129,0.4);cursor:pointer;white-space:nowrap;flex-shrink:0;" title="Lọc bỏ lời chào AI, link và phần dịch thừa khi dán từ Gemini/ChatGPT/Studio">🧹 Lọc</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btnOpenCompetitorModal" onclick="openCompetitorModal()" style="display:inline-flex;align-items:center;gap:2px;padding:2px 5px;font-size:0.62rem;color:#38bdf8;border-color:rgba(56,189,248,0.4);cursor:pointer;white-space:nowrap;flex-shrink:0;" title="Quét toàn bộ video đối thủ & chọn tập">🎯 Đối thủ</button>
+                <button type="button" class="btn btn-secondary btn-xs" id="btnAnalyzeLink" style="display:none;padding:2px 5px;font-size:0.62rem;color:#818cf8;border-color:rgba(99,102,241,0.4);white-space:nowrap;flex-shrink:0;" title="Quét video YouTube">⚡ Quét Link</button>
               </div>
             </div>
 
@@ -4788,7 +4789,7 @@
 
 
 
-          <div class="hint-chips" id="hintChipsRow">
+          <div class="hint-chips" id="hintChipsRow" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;">
 
 
 
@@ -7633,7 +7634,7 @@
 
 
 
-          <video id="cinemaVideo" controls playsinline preload="metadata" style="display:none;"></video>
+          <video id="cinemaVideo" controls playsinline preload="none" style="display:none;"></video>
 
 
 
@@ -8700,999 +8701,256 @@
 
 
 
-    <div class="modal-dialog" style="max-width:650px;max-height:92vh;overflow-y:auto;padding:14px 16px;">
+    <div class="modal-dialog" style="max-width:840px;max-height:90vh;overflow-y:auto;padding:12px 14px;">
 
-      <div class="modal-header" style="border-bottom:1px solid #1e293b;padding-bottom:8px;margin-bottom:10px;">
-
-
-
-
-
-
-
-        <h3 style="font-size:1.05rem;color:#ffffff;display:flex;align-items:center;gap:8px;margin:0;">
-
-
-
-
-
-
-
+      <div class="modal-header" style="border-bottom:1px solid #1e293b;padding-bottom:6px;margin-bottom:8px;">
+        <h3 style="font-size:0.96rem;color:#ffffff;display:flex;align-items:center;gap:6px;margin:0;">
           ⚙️ Cài Đặt Hệ Thống AI
-
-
-
-
-
-
-
         </h3>
-
-
-
-
-
-
-
         <button class="modal-close">&times;</button>
-
-
-
-
-
-
-
       </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      <!-- STATUS MATRIX (COMPACT 4 CHIPS) -->
-
-
-
-
-
-
 
       <!-- STATUS MATRIX (COMPACT 6 CHIPS - 2 ROWS X 3 COLS) -->
       <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:5px;margin-bottom:8px;">
-        <div style="padding:4px 8px;background:#0f172a;border:1px solid #1e293b;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-size:0.71rem;color:#94a3b8;">🚀 Cloud AI Pro</span>
-          <span id="statusV2" style="font-size:0.71rem;font-weight:600;color:#10b981;">Sẵn sàng</span>
+        <div style="padding:3px 7px;background:#0f172a;border:1px solid #1e293b;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:0.69rem;color:#94a3b8;">🚀 Cloud AI Pro</span>
+          <span id="statusV2" style="font-size:0.69rem;font-weight:600;color:#10b981;">Sẵn sàng</span>
         </div>
-        <div style="padding:4px 8px;background:#0f172a;border:1px solid #1e293b;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-size:0.71rem;color:#94a3b8;">🧠 Gemini API</span>
-          <span id="statusGemini" style="font-size:0.71rem;font-weight:600;color:#10b981;">Sẵn sàng</span>
+        <div style="padding:3px 7px;background:#0f172a;border:1px solid #1e293b;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:0.69rem;color:#94a3b8;">🧠 Gemini API</span>
+          <span id="statusGemini" style="font-size:0.69rem;font-weight:600;color:#10b981;">Sẵn sàng</span>
         </div>
-        <div style="padding:4px 8px;background:#0f172a;border:1px solid #1e293b;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-size:0.71rem;color:#94a3b8;">⚡ GPU Render</span>
-          <span id="statusComfyUI" style="font-size:0.71rem;font-weight:600;color:#10b981;">Hoạt động</span>
+        <div style="padding:3px 7px;background:#0f172a;border:1px solid #1e293b;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:0.69rem;color:#94a3b8;">⚡ GPU Render</span>
+          <span id="statusComfyUI" style="font-size:0.69rem;font-weight:600;color:#10b981;">Hoạt động</span>
         </div>
-        <div style="padding:4px 8px;background:#0f172a;border:1px solid #1e293b;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-size:0.71rem;color:#94a3b8;">⚡ Google Flow</span>
-          <span id="statusFlowKit" style="font-size:0.71rem;font-weight:600;color:#10b981;">Online</span>
+        <div style="padding:3px 7px;background:#0f172a;border:1px solid #1e293b;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:0.69rem;color:#94a3b8;">⚡ Google Flow</span>
+          <span id="statusFlowKit" style="font-size:0.69rem;font-weight:600;color:#10b981;">Online</span>
         </div>
-        <div style="padding:4px 8px;background:#0f172a;border:1px solid #1e293b;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-size:0.71rem;color:#94a3b8;">🤖 ChatGPT Web</span>
-          <span id="statusChatGptTop" style="font-size:0.71rem;font-weight:600;color:#10b981;">Sẵn sàng</span>
+        <div style="padding:3px 7px;background:#0f172a;border:1px solid #1e293b;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:0.69rem;color:#94a3b8;">🤖 ChatGPT Web</span>
+          <span id="statusChatGptTop" style="font-size:0.69rem;font-weight:600;color:#10b981;">Sẵn sàng</span>
         </div>
-        <div style="padding:4px 8px;background:#0f172a;border:1px solid #1e293b;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
-          <span style="font-size:0.71rem;color:#94a3b8;">🎬 Muse AI</span>
-          <span id="statusMuseTop" style="font-size:0.71rem;font-weight:600;color:#f43f5e;">1 Sẵn sàng</span>
+        <div style="padding:3px 7px;background:#0f172a;border:1px solid #1e293b;border-radius:6px;display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:0.69rem;color:#94a3b8;">🎬 Muse AI</span>
+          <span id="statusMuseTop" style="font-size:0.69rem;font-weight:600;color:#f43f5e;">1 Sẵn sàng</span>
         </div>
         <div style="display:none;"><span id="statusMcp"></span></div>
       </div>
 
-      <!-- SECTION 1: CLOUD AI PRO ENGINE (3RD-PARTY GATEWAY) -->
-      <div id="gatewayCard" style="padding:8px 11px;background:#0b1329;border:1px solid #1e293b;border-radius:8px;margin-bottom:7px;">
+      <!-- COMPACT ROW 1: 3 SMALL CARDS (CLOUD AI PRO | GEMINI | FREELMAPI) -->
+      <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px;margin-bottom:6px;">
 
-
-
-
-
-
-
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-
-
-
-
-
-
-
-          <div>
-
-
-
-
-
-
-
-            <div style="font-size:0.85rem;font-weight:700;color:#38bdf8;display:flex;align-items:center;gap:6px;">
-
-
-
-
-
-
-
-              <span>🚀 Cloud AI Pro</span>
-
-
-
-
-
-
-
-            </div>
-
-
-
-
-
-
-
-            <div id="gatewayActiveBadge" style="font-size:0.74rem;color:#10b981;margin-top:2px;">
-
-
-
-
-
-
-
-              ✓ Bản quyền đã kích hoạt (Trạng thái: Sẵn sàng kết nối)
-
-
-
-
-
-
-
-            </div>
-
-
-
-
-
-
-
+      <!-- SECTION 1: CLOUD AI PRO ENGINE -->
+      <div id="gatewayCard" style="padding:5px 8px;background:#0b1329;border:1px solid #1e293b;border-radius:7px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+          <div style="font-size:0.75rem;font-weight:700;color:#38bdf8;white-space:nowrap;">🚀 Cloud AI Pro</div>
+          <div style="display:flex;gap:3px;">
+            <button class="btn btn-secondary btn-xs" type="button" onclick="loadGatewayStatus()" title="Kiểm tra" style="height:20px;padding:0 5px;font-size:0.63rem;">🔄</button>
+            <button class="btn btn-secondary btn-xs" type="button" id="btnToggleGatewayInput" onclick="toggleGatewayInput()" style="height:20px;padding:0 6px;font-size:0.63rem;">Key</button>
           </div>
-
-
-
-
-
-
-
-          <div style="display:flex;gap:6px;">
-
-
-
-
-
-
-
-            <button class="btn btn-secondary btn-xs" type="button" onclick="loadGatewayStatus()">🔄 Kiểm tra</button>
-
-
-
-
-
-
-
-            <button class="btn btn-secondary btn-xs" type="button" id="btnToggleGatewayInput" onclick="toggleGatewayInput()">Cập nhật</button>
-
-
-
-
-
-
-
-          </div>
-
-
-
-
-
-
-
+          <div id="gatewayActiveBadge" style="display:none;"></div>
         </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        <!-- Collapsible update form (hidden by default when already configured) -->
-
-
-
-
-
-
-
-        <div id="gatewayInputWrap" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;">
-
-
-
-
-
-
-
-          <div class="field-wrap" style="margin-bottom:8px;">
-
-
-
-
-
-
-
-            <label for="inGatewayKey" style="font-size:0.74rem;">Nhập mã bản quyền / Khóa Cloud AI mới</label>
-
-
-
-
-
-
-
-            <div style="display:flex;gap:6px;">
-
-
-
-
-
-
-
-              <input type="password" id="inGatewayKey" placeholder="Dán mã bản quyền / API Key..." style="flex:1;font-size:0.8rem;padding:7px;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:6px;">
-
-
-
-
-
-
-
-              <button class="btn btn-primary btn-xs" type="button" id="btnSaveGateway" onclick="saveGatewayConfig()">Lưu</button>
-
-
-
-
-
-
-
+        <div id="gatewayInputWrap" style="display:none;margin-top:6px;padding-top:6px;border-top:1px solid #1e293b;">
+          <div class="field-wrap" style="margin-bottom:5px;">
+            <label for="inGatewayKey" style="font-size:0.68rem;">API Key mới</label>
+            <div style="display:flex;gap:4px;">
+              <input type="password" id="inGatewayKey" placeholder="Dán Key..." style="flex:1;min-width:0;font-size:0.72rem;padding:4px;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:4px;">
+              <button class="btn btn-primary btn-xs" type="button" id="btnSaveGateway" onclick="saveGatewayConfig()" style="height:24px;padding:0 7px;">Lưu</button>
             </div>
-
-
-
-
-
-
-
           </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-          <details style="margin-top:6px;">
-
-
-
-
-
-
-
-            <summary style="font-size:0.7rem;color:#64748b;cursor:pointer;">Cấu hình máy chủ nâng cao</summary>
-
-
-
-
-
-
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
-
-
-
-
-
-
-
+          <details style="margin-top:3px;">
+            <summary style="font-size:0.65rem;color:#64748b;cursor:pointer;">Nâng cao</summary>
+            <div style="display:grid;grid-template-columns:1fr;gap:4px;margin-top:4px;">
               <div class="field-wrap">
-
-
-
-
-
-
-
-                <label for="inGatewayUrl" style="font-size:0.7rem;">Endpoint URL</label>
-
-
-
-
-
-
-
-                <input type="text" id="inGatewayUrl" value="https://tuansuapi.store/v1" style="width:100%;font-size:0.75rem;padding:5px;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:4px;">
-
-
-
-
-
-
-
+                <label for="inGatewayUrl" style="font-size:0.65rem;">Endpoint URL</label>
+                <input type="text" id="inGatewayUrl" value="https://tuansuapi.store/v1" style="width:100%;font-size:0.7rem;padding:3px 5px;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:4px;">
               </div>
-
-
-
-
-
-
-
               <div class="field-wrap">
-
-
-
-
-
-
-
-                <label for="inGatewayTextModel" style="font-size:0.7rem;">Model LLM</label>
-
-
-
-
-
-
-
-                <input type="text" id="inGatewayTextModel" value="gemini-flash-3.8-fast" style="width:100%;font-size:0.75rem;padding:5px;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:4px;">
-
-
-
-
-
-
-
+                <label for="inGatewayTextModel" style="font-size:0.65rem;">Model LLM</label>
+                <input type="text" id="inGatewayTextModel" value="gemini-flash-3.8-fast" style="width:100%;font-size:0.7rem;padding:3px 5px;background:#0f172a;color:#fff;border:1px solid #334155;border-radius:4px;">
               </div>
-
-
-
-
-
-
-
               <input type="hidden" id="inGatewayImageModel" value="gemini-3.1-flash-image-preview">
-
-
-
-
-
-
-
               <input type="checkbox" id="inGatewayEnabled" checked style="display:none;">
-
-
-
-
-
-
-
             </div>
-
-
-
-
-
-
-
           </details>
-
-
-
-
-
-
-
-          <div id="gatewayStatusBox" style="margin-top:6px;font-size:0.72rem;color:#94a3b8;"></div>
-
-
-
-
-
-
-
+          <div id="gatewayStatusBox" style="margin-top:4px;font-size:0.66rem;color:#94a3b8;"></div>
         </div>
-
-
-
-
-
-
-
       </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      <!-- SECTION 2: GOOGLE GEMINI KEY (OPTIONAL FALLBACK) -->
-
-
-
-
-
-
-
-      <div id="geminiCard" style="padding:8px 11px;background:#0f172a;border:1px solid #1e293b;border-radius:8px;margin-bottom:7px;">
-
-
-
-
-
-
-
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-
-
-
-
-
-
-
-          <div>
-
-
-
-
-
-
-
-            <div style="font-size:0.85rem;font-weight:700;color:#fff;">🧠 Khóa Google Gemini</div>
-
-
-
-
-
-
-
-            <div id="geminiKeyBadge" style="font-size:0.74rem;color:#94a3b8;margin-top:2px;">● Đã kích hoạt</div>
-
-
-
-
-
-
-
-          </div>
-
-
-
-
-
-
-
-          <button type="button" class="btn btn-secondary btn-xs" id="btnToggleGeminiKeyInput" onclick="toggleGeminiKeyInput()">Thay đổi</button>
-
-
-
-
-
-
-
+      <!-- SECTION 2: GOOGLE GEMINI KEY -->
+      <div id="geminiCard" style="padding:5px 8px;background:#0f172a;border:1px solid #1e293b;border-radius:7px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+          <div style="font-size:0.75rem;font-weight:700;color:#fff;white-space:nowrap;">🧠 Gemini Key</div>
+          <button type="button" class="btn btn-secondary btn-xs" id="btnToggleGeminiKeyInput" onclick="toggleGeminiKeyInput()" style="height:20px;padding:0 7px;font-size:0.63rem;">Đổi Key</button>
+          <div id="geminiKeyBadge" style="display:none;"></div>
         </div>
-
-
-
-
-
-
-
-        <div id="geminiKeyInputWrap" style="display:none;margin-top:10px;padding-top:10px;border-top:1px solid #1e293b;">
-
-
-
-
-
-
-
-          <textarea id="inGeminiKey" rows="2" style="width:100%;font-family:monospace;font-size:0.8rem;border-radius:6px;border:1px solid #334155;background:#090d16;color:#f8fafc;padding:7px;resize:vertical;" placeholder="Nhập một hoặc nhiều API Key AIzaSy... (cách nhau bởi dấu phẩy hoặc xuống dòng)"></textarea>
-
-
-
-
-
-
-
-          <div style="display:flex;justify-content:flex-end;margin-top:6px;">
-
-
-
-
-
-
-
-            <button class="btn btn-primary btn-xs" id="btnSaveKey">Lưu Khóa Gemini</button>
-
-
-
-
-
-
-
+        <div id="geminiKeyInputWrap" style="display:none;margin-top:6px;padding-top:6px;border-top:1px solid #1e293b;">
+          <textarea id="inGeminiKey" rows="2" style="width:100%;font-family:monospace;font-size:0.72rem;border-radius:4px;border:1px solid #334155;background:#090d16;color:#f8fafc;padding:4px;resize:vertical;" placeholder="AIzaSy..."></textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+            <button class="btn btn-primary btn-xs" id="btnSaveKey" style="height:22px;padding:0 8px;font-size:0.65rem;">Lưu</button>
           </div>
-
-
-
-
-
-
-
         </div>
-
-
-
-
-
-
-
       </div>
 
-      <!-- SECTION 2.5: FREELMAPI (PROXY MIỄN PHÍ CỤC BỘ) -->
-      <div id="freellmapiCard" style="padding:8px 11px;background:#0f172a;border:1px solid #1e293b;border-radius:8px;margin-bottom:7px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <div style="min-width:0;flex:1;">
-            <div style="font-size:0.84rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px;">
-              <span>🆓 FreeLLMAPI</span>
-              <span style="font-size:0.71rem;font-weight:400;color:#64748b;">(Proxy Miễn Phí)</span>
-            </div>
-            <div id="freeLlmApiStatusBox" style="font-size:0.73rem;color:#94a3b8;margin-top:2px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-              Đang kiểm tra trạng thái FreeLLMAPI...
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:5px;flex-shrink:0;">
-            <select id="inFreeLlmApiMode" style="width:auto !important;min-width:92px;height:24px !important;min-height:24px !important;padding:0 6px !important;font-size:0.68rem !important;line-height:24px !important;background:#090d16;color:#e2e8f0;border:1px solid #334155;border-radius:4px;">
+      <!-- SECTION 2.5: FREELMAPI (COMPACT 1-COL CARD) -->
+      <div id="freellmapiCard" style="padding:5px 8px;background:#0f172a;border:1px solid #1e293b;border-radius:7px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+          <div style="font-size:0.75rem;font-weight:700;color:#fff;white-space:nowrap;">🆓 FreeLLM</div>
+          <div id="freeLlmApiStatusBox" style="display:none;"></div>
+          <div style="display:flex;align-items:center;gap:2px;">
+            <select id="inFreeLlmApiMode" style="width:auto !important;min-width:58px;height:20px !important;min-height:20px !important;padding:0 3px !important;font-size:0.62rem !important;line-height:20px !important;background:#090d16;color:#e2e8f0;border:1px solid #334155;border-radius:4px;">
               <option value="fallback">Dự phòng</option>
-              <option value="primary">Ưu tiên chính</option>
+              <option value="primary">Ưu tiên</option>
               <option value="off">Tắt</option>
             </select>
-            <button type="button" class="btn btn-secondary btn-xs" id="btnTestFreeLlmApi" onclick="checkFreeLlmApiNow()" style="display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 7px;font-size:0.68rem;white-space:nowrap;">🔌 Kiểm tra</button>
-            <a id="btnOpenFreeLlmDashboard" href="http://127.0.0.1:31415" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-xs" style="display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 7px;font-size:0.68rem;white-space:nowrap;text-decoration:none;">🔑 Keys</a>
-            <button type="button" class="btn btn-secondary btn-xs" onclick="var w=document.getElementById('freeLlmApiAdvWrap');if(w)w.style.display=w.style.display==='none'?'grid':'none';" title="Cấu hình nâng cao" style="display:inline-flex;align-items:center;height:24px;padding:0 6px;font-size:0.68rem;white-space:nowrap;">⚙</button>
-            <button type="button" class="btn btn-primary btn-xs" id="btnSaveFreeLlmApi" onclick="saveFreeLlmApiConfig()" style="display:inline-flex;align-items:center;height:24px;padding:0 8px;font-size:0.68rem;white-space:nowrap;">Lưu</button>
+            <button type="button" class="btn btn-secondary btn-xs" id="btnTestFreeLlmApi" onclick="checkFreeLlmApiNow()" title="Kiểm tra FreeLLMAPI" style="height:20px;padding:0 4px;font-size:0.62rem;">🔌</button>
+            <a id="btnOpenFreeLlmDashboard" href="http://127.0.0.1:31415" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-xs" title="Mở quản lý Keys" style="display:inline-flex;align-items:center;height:20px;padding:0 4px;font-size:0.62rem;text-decoration:none;">🔑</a>
+            <button type="button" class="btn btn-secondary btn-xs" onclick="var w=document.getElementById('freeLlmApiAdvWrap');if(w)w.style.display=w.style.display==='none'?'grid':'none';" title="Cấu hình nâng cao" style="height:20px;padding:0 4px;font-size:0.62rem;">⚙</button>
+            <button type="button" class="btn btn-primary btn-xs" id="btnSaveFreeLlmApi" onclick="saveFreeLlmApiConfig()" style="height:20px;padding:0 5px;font-size:0.62rem;">Lưu</button>
           </div>
         </div>
-        <div id="freeLlmApiAdvWrap" style="display:none;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #1e293b;">
+        <div id="freeLlmApiAdvWrap" style="display:none;grid-template-columns:1fr;gap:4px;margin-top:5px;padding-top:5px;border-top:1px solid #1e293b;">
           <div class="field-wrap">
-            <label for="inFreeLlmApiUrl" style="font-size:0.7rem;">Endpoint URL</label>
-            <input type="text" id="inFreeLlmApiUrl" value="http://127.0.0.1:31415/v1" style="width:100%;font-size:0.74rem;padding:4px 6px;background:#090d16;color:#fff;border:1px solid #334155;border-radius:4px;">
+            <label for="inFreeLlmApiUrl" style="font-size:0.65rem;">Endpoint URL</label>
+            <input type="text" id="inFreeLlmApiUrl" value="http://127.0.0.1:31415/v1" style="width:100%;font-size:0.7rem;padding:3px 5px;background:#090d16;color:#fff;border:1px solid #334155;border-radius:4px;">
           </div>
           <div class="field-wrap">
-            <label for="inFreeLlmApiModel" style="font-size:0.7rem;">Model (mặc định: auto)</label>
-            <input type="text" id="inFreeLlmApiModel" value="auto" style="width:100%;font-size:0.74rem;padding:4px 6px;background:#090d16;color:#fff;border:1px solid #334155;border-radius:4px;">
+            <label for="inFreeLlmApiModel" style="font-size:0.65rem;">Model (auto)</label>
+            <input type="text" id="inFreeLlmApiModel" value="auto" style="width:100%;font-size:0.7rem;padding:3px 5px;background:#090d16;color:#fff;border:1px solid #334155;border-radius:4px;">
           </div>
           <div class="field-wrap">
-            <label for="inFreeLlmApiKey" style="font-size:0.7rem;">Unified Key (tự nhận nếu trống)</label>
-            <input type="password" id="inFreeLlmApiKey" placeholder="freellmapi-..." style="width:100%;font-size:0.74rem;padding:4px 6px;background:#090d16;color:#fff;border:1px solid #334155;border-radius:4px;">
+            <label for="inFreeLlmApiKey" style="font-size:0.65rem;">Unified Key</label>
+            <input type="password" id="inFreeLlmApiKey" placeholder="freellmapi-..." style="width:100%;font-size:0.7rem;padding:3px 5px;background:#090d16;color:#fff;border:1px solid #334155;border-radius:4px;">
           </div>
         </div>
       </div>
 
-      <!-- SECTION 3: TÀI KHOẢN GOOGLE FLOW (FLOWKIT) -->
-      <div id="flowkitSection" style="padding:8px 11px;background:#0f172a;border:1px solid #1e293b;border-radius:8px;margin-bottom:7px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <!-- Cột trái: Tiêu đề & Thông tin đa luồng chuẩn đẹp, đồng bộ với Khóa Gemini -->
-          <div style="min-width:0;flex:1;">
-            <div style="font-size:0.85rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px;">
-              <span>⚡ Google Flow</span>
-              <span style="font-size:0.72rem;font-weight:400;color:#64748b;">(FlowKit Engine)</span>
-            </div>
-            <div id="mcpAccountStatus" style="font-size:0.74rem;color:#10b981;margin-top:2px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-              ✓ Đã kết nối FlowKit (Tự động bật khi tạo video/ảnh)
-            </div>
-          </div>
+      </div>
 
-          <!-- Cột phải: Các nút điều khiển nhỏ gọn (24px) -->
-          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-            <button class="btn btn-primary btn-xs" id="btnFlowLogin" type="button" style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;font-size:0.68rem;font-weight:600;white-space:nowrap;">
-              🌐 Đăng Nhập
-            </button>
-            <button class="btn btn-secondary btn-xs" id="btnFlowAddAccount" type="button" style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;font-size:0.68rem;font-weight:600;white-space:nowrap;">
-              ➕ Thêm TK
-            </button>
-            <button class="btn btn-secondary btn-xs" id="btnFlowDeleteAccount" type="button" style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;font-size:0.68rem;font-weight:600;white-space:nowrap;color:#fca5a5;border-color:rgba(239,68,68,0.35);background:rgba(127,29,29,0.25);" title="Xóa hoặc làm mới hồ sơ Google Flow đang chọn để đổi tài khoản Google khác">
-              🗑️ Xóa
-            </button>
-            <span id="autoFlowManagerStatus" style="display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 8px;font-size:0.68rem;font-weight:600;border-radius:4px;background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);box-sizing:border-box;white-space:nowrap;">
-              🟢 Sẵn sàng
-            </span>
-          </div>
+      <!-- COMPACT ROW 2: 3-COLUMN GRID (FLOW | CHATGPT WEB | DREAMINA CLI) -->
+      <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:7px;margin-bottom:8px;">
+
+      <!-- SECTION 3: GOOGLE FLOW (FLOWKIT) -->
+      <div id="flowkitSection" style="padding:6px 8px;background:#0f172a;border:1px solid #1e293b;border-radius:7px;min-width:0;display:flex;flex-direction:column;gap:4px;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;">
+          <div style="font-size:0.74rem;font-weight:700;color:#fff;white-space:nowrap;">⚡ Google Flow</div>
+          <div id="mcpAccountStatus" style="display:none;"></div>
+          <span id="autoFlowManagerStatus" style="display:inline-flex;align-items:center;height:19px;padding:0 5px;font-size:0.6rem;font-weight:600;border-radius:4px;background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;">🟢</span>
         </div>
-        <div id="flowAccountPickerRow" style="display:flex;align-items:center;gap:6px;margin-top:6px;">
-          <span style="font-size:0.68rem;color:#94a3b8;white-space:nowrap;">Tài khoản:</span>
-          <select id="flowAccountSelect" style="flex:1;min-width:0;height:24px;background:#0b1329;color:#e2e8f0;border:1px solid #334155;border-radius:5px;padding:0 8px;font-size:0.7rem;"></select>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <button class="btn btn-primary btn-xs" id="btnFlowLogin" type="button" style="flex:1;height:21px;padding:0 6px;font-size:0.62rem;font-weight:600;">🌐 Đăng Nhập</button>
+          <button class="btn btn-secondary btn-xs" id="btnFlowAddAccount" type="button" title="Thêm TK" style="height:21px;padding:0 6px;font-size:0.62rem;font-weight:600;">➕</button>
+          <button class="btn btn-secondary btn-xs" id="btnFlowDeleteAccount" type="button" style="height:21px;padding:0 6px;font-size:0.62rem;color:#fca5a5;border-color:rgba(239,68,68,0.35);background:rgba(127,29,29,0.25);" title="Xóa TK">🗑️</button>
+        </div>
+        <div id="flowAccountPickerRow" style="display:flex;align-items:center;">
+          <select id="flowAccountSelect" style="flex:1;min-width:0;width:100%;height:26px !important;min-height:26px !important;line-height:26px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#0b1329;color:#e2e8f0;border:1px solid #334155;border-radius:4px;padding:0 6px !important;font-size:0.65rem !important;"></select>
         </div>
       </div>
 
-      <!-- SECTION 3.5: TÀI KHOẢN CHATGPT WEB (THUMBNAIL & DALL-E) -->
-      <div id="chatgptSection" style="padding:8px 11px;background:#0f172a;border:1px solid #1e293b;border-radius:8px;margin-bottom:7px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-          <!-- Cột trái: Tiêu đề & Thông tin độc lập -->
-          <div style="min-width:0;flex:1;">
-            <div style="font-size:0.85rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:6px;">
-              <span>🤖 ChatGPT Web</span>
-              <span style="font-size:0.72rem;font-weight:400;color:#64748b;">(Thumbnail & Prompt)</span>
-            </div>
-            <div id="chatgptAccountStatus" style="font-size:0.74rem;color:#10b981;margin-top:2px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
-              ✓ Đã kết nối (Tự động bật khi tạo ảnh)
-            </div>
-          </div>
+      <!-- SECTION 3.5: CHATGPT WEB -->
+      <div id="chatgptSection" style="padding:6px 8px;background:#0f172a;border:1px solid #1e293b;border-radius:7px;min-width:0;display:flex;flex-direction:column;gap:4px;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;">
+          <div style="font-size:0.74rem;font-weight:700;color:#fff;white-space:nowrap;">🤖 ChatGPT Web</div>
+          <div id="chatgptAccountStatus" style="display:none;"></div>
+          <span id="chatgptLiveStatusBadge" style="display:inline-flex;align-items:center;height:19px;padding:0 5px;font-size:0.6rem;font-weight:600;border-radius:4px;background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;">🟢</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <button class="btn btn-primary btn-xs" id="btnChatGptLogin" type="button" style="flex:1;height:21px;padding:0 6px;font-size:0.62rem;font-weight:600;">🌐 Đăng Nhập</button>
+          <button class="btn btn-secondary btn-xs" id="btnChatGptAddAccount" type="button" title="Thêm TK" style="height:21px;padding:0 6px;font-size:0.62rem;font-weight:600;">➕</button>
+          <button class="btn btn-secondary btn-xs" id="btnChatGptDeleteAccount" type="button" style="height:21px;padding:0 6px;font-size:0.62rem;color:#fca5a5;border-color:rgba(239,68,68,0.35);background:rgba(127,29,29,0.25);" title="Xóa TK">🗑️</button>
+          <button class="btn btn-secondary btn-xs" id="btnChatGptLock" type="button" style="display:none;height:21px;padding:0 5px;font-size:0.62rem;" title="Đóng Chrome">❌</button>
+          <button class="btn btn-secondary btn-xs" id="btnChatGptCheck" type="button" style="display:none;">🔄</button>
+        </div>
+        <div id="chatgptAccountPickerRow" style="display:flex;align-items:center;">
+          <select id="chatgptAccountSelect" style="flex:1;min-width:0;width:100%;height:26px !important;min-height:26px !important;line-height:26px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#0b1329;color:#e2e8f0;border:1px solid #334155;border-radius:4px;padding:0 6px !important;font-size:0.65rem !important;"></select>
+        </div>
+      </div>
 
-          <!-- Cột phải: Các nút điều khiển gọn gàng -->
-          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-            <button class="btn btn-primary btn-xs" id="btnChatGptLogin" type="button" style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;font-size:0.68rem;font-weight:600;white-space:nowrap;">
-              🌐 Đăng Nhập
-            </button>
-            <button class="btn btn-secondary btn-xs" id="btnChatGptAddAccount" type="button" style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;font-size:0.68rem;font-weight:600;white-space:nowrap;" title="Thêm tài khoản ChatGPT Web dự phòng để tự động đổi khi hết lượt tạo ảnh">
-              ➕ Thêm TK
-            </button>
-            <button class="btn btn-secondary btn-xs" id="btnChatGptDeleteAccount" type="button" style="display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;font-size:0.68rem;font-weight:600;white-space:nowrap;color:#fca5a5;border-color:rgba(239,68,68,0.35);background:rgba(127,29,29,0.25);" title="Xóa hoặc làm mới hồ sơ ChatGPT Web đang chọn để đổi tài khoản khác">
-              🗑️ Xóa
-            </button>
-            <button class="btn btn-secondary btn-xs" id="btnChatGptLock" type="button" style="display:none;align-items:center;gap:4px;height:24px;padding:0 6px;font-size:0.68rem;font-weight:600;white-space:nowrap;" title="Đóng trình duyệt Chrome để giải phóng RAM">
-              ❌ Đóng
-            </button>
-            <button class="btn btn-secondary btn-xs" id="btnChatGptCheck" type="button" style="display:none;" title="Kiểm tra trạng thái">
-              🔄
-            </button>
-            <span id="chatgptLiveStatusBadge" style="display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 8px;font-size:0.68rem;font-weight:600;border-radius:4px;background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);box-sizing:border-box;white-space:nowrap;">
-              🟢 Sẵn sàng
-            </span>
-          </div>
+      <!-- SECTION 3.8: DREAMINA CLI (HOOK VIDEO) -->
+      <div id="dreaminaSection" style="padding:6px 8px;background:#0f172a;border:1px solid #1e293b;border-radius:7px;min-width:0;display:flex;flex-direction:column;gap:4px;overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;">
+          <div style="font-size:0.74rem;font-weight:700;color:#fff;white-space:nowrap;">🎬 Dreamina CLI</div>
+          <span id="dreaminaLiveStatusBadge" style="display:inline-flex;align-items:center;height:19px;padding:0 5px;font-size:0.6rem;font-weight:600;border-radius:4px;background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;">🟢</span>
         </div>
-        <div id="chatgptAccountPickerRow" style="display:flex;align-items:center;gap:6px;margin-top:6px;">
-          <span style="font-size:0.68rem;color:#94a3b8;white-space:nowrap;">Tài khoản:</span>
-          <select id="chatgptAccountSelect" style="flex:1;min-width:0;height:24px;background:#0b1329;color:#e2e8f0;border:1px solid #334155;border-radius:5px;padding:0 8px;font-size:0.7rem;"></select>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <button class="btn btn-primary btn-xs" id="btnDreaminaLogin" type="button" style="flex:1;height:21px;padding:0 6px;font-size:0.62rem;font-weight:600;">🌐 Đăng Nhập</button>
+          <button class="btn btn-secondary btn-xs" id="btnDreaminaAddAccount" type="button" title="Thêm TK Dreamina" style="height:21px;padding:0 6px;font-size:0.62rem;font-weight:600;">➕</button>
+          <button class="btn btn-secondary btn-xs" id="btnDreaminaDeleteAccount" type="button" style="height:21px;padding:0 6px;font-size:0.62rem;color:#fca5a5;border-color:rgba(239,68,68,0.35);background:rgba(127,29,29,0.25);" title="Xóa / Đăng xuất TK Dreamina">🗑️</button>
         </div>
+        <div id="dreaminaAccountPickerRow" style="display:flex;align-items:center;">
+          <select id="dreaminaAccountSelect" style="flex:1;min-width:0;width:100%;height:26px !important;min-height:26px !important;line-height:26px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#0b1329;color:#e2e8f0;border:1px solid #334155;border-radius:4px;padding:0 6px !important;font-size:0.65rem !important;"></select>
+        </div>
+        <div id="dreaminaAccountStatus" style="display:none;font-size:0.63rem;color:#94a3b8;line-height:1.3;word-break:break-all;"></div>
       </div>
 
       <!-- Hidden elements for backward compatibility -->
-        <div id="legacyMcpHiddenContainer" style="display:none !important;" aria-hidden="true">
-          <button id="btnMcpOpenLogin" type="button"></button>
-          <button id="btnMcpToggleWindow" type="button"></button>
-          <button id="btnAutoFlowReconnect" type="button"></button>
-          <select id="mcpAccountSelect" style="display:none !important;"></select>
-          <input type="text" id="mcpNewAccountName" value="">
-          <button id="btnMcpAddAccount" type="button"></button>
-          <button id="btnMcpCheckAccount" type="button"></button>
-          <span id="flowkitLiveStatusBadge"></span>
-          <select id="mcpOpenProjectTab"><option value="">Quét tab</option></select>
-          <input type="text" id="mcpProjectName">
-          <select id="mcpGenreBind"><option value="auto">auto</option></select>
-          <select id="mcpProjectSelect"></select>
-          <button id="btnMcpScanProjects" type="button"></button>
-          <button id="btnMcpRegisterProject" type="button"></button>
-          <button id="btnMcpSwitchProject" type="button"></button>
-          <button id="btnMcpOpenProject" type="button"></button>
-          <button id="btnMcpVerifyAccount" type="button"></button>
-          <div id="mcpProjectStatus"></div>
-          <div id="mcpToolAutoStatus"></div>
-          <div id="flowkitStatusBox"></div>
-          
-          
-          
-        </div>
-
-
-      <!-- SECTION: MUSE AI MULTI-ACCOUNT HUB (SLIM COMPACT DESIGN MATCHING YOUTUBE) -->
-
-
-
-
-
-
-
-      <div id="museCardSettings" style="padding:8px 11px;background:#180b1e;border:1px solid rgba(244,63,94,0.3);border-radius:8px;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-
-
-
-
-
-
-
-        <div>
-
-
-
-
-
-
-
-          <div style="font-size:0.85rem;font-weight:700;color:#fda4af;display:flex;align-items:center;gap:6px;">
-
-
-
-
-
-
-
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="#f43f5e"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
-
-
-
-
-
-
-
-            <span>Tài Khoản Muse AI (Video Chuyển Động)</span>
-
-
-
-
-
-
-
-            <span class="badge" id="settingsMuseCountBadge" style="background:#f43f5e;color:#fff;font-size:0.65rem;padding:2px 8px;font-weight:700;border-radius:4px;">1 Sẵn sàng</span>
-
-
-
-
-
-
-
-          </div>
-
-
-
-
-
-
-
-          <div id="settingsMuseStatusSummary" style="font-size:0.73rem;color:#94a3b8;margin-top:2px;">
-
-
-
-
-
-
-
-            Chia đều theo cảnh (Round-Robin) · Bọc lót tự động khi hết credit
-
-
-
-
-
-
-
-          </div>
-
-
-
-
-
-
-
-        </div>
-
-
-
-
-
-
-
-        <button type="button" class="btn btn-secondary btn-xs" onclick="openMuseModal()" style="border-color:#f43f5e;color:#fda4af;white-space:nowrap;">
-
-
-
-
-
-
-
-          Quản Lý Tài Khoản ▶
-
-
-
-
-
-
-
-        </button>
-
-
-
-
-
-
+      <div id="legacyMcpHiddenContainer" style="display:none !important;" aria-hidden="true">
+        <button id="btnMcpOpenLogin" type="button"></button>
+        <button id="btnMcpToggleWindow" type="button"></button>
+        <button id="btnAutoFlowReconnect" type="button"></button>
+        <select id="mcpAccountSelect" style="display:none !important;"></select>
+        <input type="text" id="mcpNewAccountName" value="">
+        <button id="btnMcpAddAccount" type="button"></button>
+        <button id="btnMcpCheckAccount" type="button"></button>
+        <span id="flowkitLiveStatusBadge"></span>
+        <select id="mcpOpenProjectTab"><option value="">Quét tab</option></select>
+        <input type="text" id="mcpProjectName">
+        <select id="mcpGenreBind"><option value="auto">auto</option></select>
+        <select id="mcpProjectSelect"></select>
+        <button id="btnMcpScanProjects" type="button"></button>
+        <button id="btnMcpRegisterProject" type="button"></button>
+        <button id="btnMcpSwitchProject" type="button"></button>
+        <button id="btnMcpOpenProject" type="button"></button>
+        <button id="btnMcpVerifyAccount" type="button"></button>
+        <div id="mcpProjectStatus"></div>
+        <div id="mcpToolAutoStatus"></div>
+        <div id="flowkitStatusBox"></div>
+      </div>
 
       </div>
 
+      <!-- COMPACT ROW 3: 3 BALANCED CARDS (MUSE AI | YOUTUBE | CLEAN CACHE) -->
+      <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px;margin-bottom:6px;">
 
-
-
-
-
-
-
-
-
-
-
-
-
+      <!-- SECTION 4: MUSE AI -->
+      <div id="museCardSettings" style="padding:5px 8px;background:#180b1e;border:1px solid rgba(244,63,94,0.3);border-radius:7px;display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;">
+        <div style="font-size:0.74rem;font-weight:700;color:#fda4af;display:flex;align-items:center;gap:4px;white-space:nowrap;min-width:0;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#f43f5e" style="flex-shrink:0;"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
+          <span>Muse AI</span>
+          <span class="badge" id="settingsMuseCountBadge" style="background:#f43f5e;color:#fff;font-size:0.59rem;padding:1px 5px;font-weight:700;border-radius:4px;">1 Sẵn sàng</span>
+        </div>
+        <div id="settingsMuseStatusSummary" style="display:none;"></div>
+        <button type="button" class="btn btn-secondary btn-xs" onclick="openMuseModal()" style="border-color:#f43f5e;color:#fda4af;white-space:nowrap;height:20px;padding:0 6px;font-size:0.62rem;flex-shrink:0;">
+          Quản Lý ▶
+        </button>
+      </div>
 
       <!-- SECTION 5: YOUTUBE MULTI-CHANNEL HUB -->
-
-
-
-
-
-
-
-      <div id="youtubeCardSettings" style="padding:8px 11px;background:#180b1e;border:1px solid rgba(239,68,68,0.3);border-radius:8px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-
-
-
-
-
-
-
-        <div>
-
-
-
-
-
-
-
-          <div style="font-size:0.85rem;font-weight:700;color:#fca5a5;display:flex;align-items:center;gap:6px;">
-
-
-
-
-
-
-
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="#ef4444"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#fff"/></svg>
-
-
-
-
-
-
-
-            <span>Kênh YouTube (Đăng Tải Tự Động)</span>
-
-
-
-
-
-
-
-          </div>
-
-
-
-
-
-
-
-          <div id="settingsYtStatusSummary" style="font-size:0.73rem;color:#94a3b8;margin-top:2px;">
-
-
-
-
-
-
-
-            Quản lý đa kênh &amp; đăng video 1-click chuẩn SEO
-
-
-
-
-
-
-
-          </div>
-
-
-
-
-
-
-
+      <div id="youtubeCardSettings" style="padding:5px 8px;background:#180b1e;border:1px solid rgba(239,68,68,0.3);border-radius:7px;display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;">
+        <div style="font-size:0.74rem;font-weight:700;color:#fca5a5;display:flex;align-items:center;gap:4px;white-space:nowrap;min-width:0;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="#ef4444" style="flex-shrink:0;"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" fill="#fff"/></svg>
+          <span>Kênh YouTube</span>
         </div>
-
-
-
-
-
-
-
-        <button type="button" class="btn btn-secondary btn-xs" onclick="openYouTubeModal()" style="border-color:#ef4444;color:#fca5a5;white-space:nowrap;">
-
-
-
-
-
-
-
-          Quản Lý Kênh ▶
-
-
-
-
-
-
-
+        <div id="settingsYtStatusSummary" style="display:none;"></div>
+        <button type="button" class="btn btn-secondary btn-xs" onclick="openYouTubeModal()" style="border-color:#ef4444;color:#fca5a5;white-space:nowrap;height:20px;padding:0 6px;font-size:0.62rem;flex-shrink:0;">
+          Quản Lý ▶
         </button>
+      </div>
 
-
-
-
-
-
+      <!-- SECTION 6: CLEAN CACHE -->
+      <div style="padding:5px 8px;background:#0f172a;border:1px solid #1e293b;border-radius:7px;display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;">
+        <span style="font-size:0.74rem;font-weight:700;color:#cbd5e1;white-space:nowrap;">🧹 Bộ Nhớ Tạm</span>
+        <button type="button" class="btn btn-secondary btn-xs" onclick="cleanOldVersionsAndCache()" id="btnCleanOldVersions" style="border-color:#475569;color:#94a3b8;white-space:nowrap;height:20px;padding:0 7px;font-size:0.62rem;flex-shrink:0;">
+          Dọn Dẹp
+        </button>
+      </div>
 
       </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:10px;border-top:1px solid #1e293b;">
-        <button type="button" class="btn btn-secondary btn-xs" onclick="cleanOldVersionsAndCache()" id="btnCleanOldVersions" style="border-color:#475569;color:#94a3b8;font-size:0.75rem;display:flex;align-items:center;gap:5px;">
-          🧹 Dọn Dẹp Bản Cũ &amp; Bộ Nhớ Tạm
-        </button>
-        <button class="btn btn-secondary btn-sm modal-close" type="button">Đóng</button>
+      <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:4px;padding-top:6px;border-top:1px solid #1e293b;">
+        <button class="btn btn-secondary btn-sm modal-close" type="button" style="height:26px;padding:0 14px;font-size:0.75rem;">Đóng</button>
       </div>
 
 
@@ -14974,7 +14232,7 @@
 
 
 
-    <div class="modal-dialog" style="max-width:860px;width:95vw;max-height:88vh;display:flex;flex-direction:column;padding:0;background:#090d16;border:1px solid rgba(239,68,68,0.35);border-radius:14px;box-shadow:0 25px 60px rgba(0,0,0,0.9);overflow:hidden;">
+    <div class="modal-dialog" style="max-width:700px;width:95vw;max-height:88vh;display:flex;flex-direction:column;padding:0;background:#090d16;border:1px solid rgba(239,68,68,0.35);border-radius:14px;box-shadow:0 25px 60px rgba(0,0,0,0.9);overflow:hidden;">
 
 
 
@@ -15078,22 +14336,8 @@
 
 
 
-            <div style="font-size:0.73rem;color:#94a3b8;margin-top:2px;">
-
-
-
-
-
-
-
+            <div style="display:none;">
               Thêm không giới hạn kênh, chọn kênh mặc định và xuất bản video 1-click
-
-
-
-
-
-
-
             </div>
 
 
@@ -15174,15 +14418,9 @@
 
 
 
-        <div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:12px 14px;">
+        <div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:9px 11px;">
 
-
-
-
-
-
-
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;flex-wrap:wrap;gap:6px;">
 
 
 
@@ -15305,47 +14543,8 @@
 
 
 
-          <!-- Channel Table Header -->
-
-
-
-
-
-
-
-          <div style="display:grid;grid-template-columns:minmax(180px, 1fr) 130px 105px 240px;gap:8px;align-items:center;padding:6px 12px;font-size:0.65rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:0.04em;border-bottom:1px solid #1e293b;margin-bottom:6px;">
-
-
-
-
-
-
-
-            <div>Kênh YouTube</div>
-
-
-
-
-
-
-
-            <div style="text-align:center;">Chế Độ Đăng</div>
-
-
-
-
-
-
-
-            <div style="text-align:center;">Thao Tác Nhanh</div>
-
-
-
-
-
-
-
-          </div>
+          <!-- Channel Table Header (hidden for compact layout) -->
+          <div style="display:none;"></div>
 
 
 
@@ -15737,23 +14936,7 @@
 
 
 
-        <div style="background:#090d16;border:1px solid #1e293b;border-radius:10px;padding:12px;font-size:0.72rem;color:#94a3b8;line-height:1.5;">
-
-
-
-
-
-
-
-          💡 <strong>Giới hạn Quota YouTube API:</strong> Google cấp 10,000 units miễn phí mỗi ngày cho mỗi Project. Mỗi lượt đăng 1 video tốn 1,600 units (tương đương ~6 video/ngày). Mọi token xác thực được lưu trực tiếp an toàn tại máy tính cá nhân của bạn trong tệp <code>studio/youtube_channels.json</code>.
-
-
-
-
-
-
-
-        </div>
+        <div style="display:none;"></div>
 
 
 
@@ -16079,15 +15262,9 @@
 
 
 
-        <div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:12px 14px;">
+        <div style="background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:9px 11px;">
 
-
-
-
-
-
-
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;flex-wrap:wrap;gap:6px;">
 
 
 
@@ -18731,7 +17908,7 @@
     </div>
   </aside>
 
-  <script src="app.js?v=20261127_chat_lang"></script>
+  <script src="app.js?v=20261129_prompt_clean"></script>
 
   <script src="drama_asset_review.js?v=20261031_multi_role_assets"></script>
 

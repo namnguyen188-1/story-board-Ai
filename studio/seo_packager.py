@@ -10373,29 +10373,33 @@ ABSOLUTE ENFORCEMENT RULES:
 
 
 
-1. TITLES: 3 elite, viral, high-CTR titles in {lang} tailored for YouTube Shorts.
-CRITICAL TITLE RULES:
-- Length: STRICTLY under 50 characters (between 35 and 48 characters). MUST end with '#Shorts'.
+1. TITLES: 3 elite, viral, high-CTR, VidIQ-100/100 titles in {lang} tailored for YouTube Shorts.
+CRITICAL TITLE & VIDIQ RULES (HIGH VIEWS + SEARCH DISCOVERY):
+- Length: STRICTLY between 48 and 62 characters (including ' #Shorts' at the end). Never under 45 chars, never over 65 chars.
+- NATURAL TITLE CASE (NO ALL-CAPS SPAM): NEVER write the entire title in ALL CAPS! Use natural Title Case (you may capitalize at most 1-2 emphasis words, e.g., '3 Hábitos de Estoicismo para Tu PAZ MENTAL #Shorts').
+- VIDIQ TRIPLE-MATCH & HIGH-VOLUME KEYWORD MANDATE:
+  * Set `primary_keyword` to a real HIGH-SEARCH-VOLUME 2-3 word niche keyword in {lang} (e.g., 'estoicismo', 'marco aurelio', 'paz mental', 'control emocional' — NEVER an obscure invented phrase).
+  * EVERY title (#1, #2, #3) MUST contain `primary_keyword` verbatim AND at least 1 additional high-volume tag from `tags` so VidIQ scores 100% on Keywords in Title & Triple Match!
 - NEVER cut off mid-word, never leave dangling punctuation, never leave trailing pipe '|'.
 - ANTI-FATIGUE: NEVER repeat cliché phrases like 'La Dura Verdad Que Nadie Te Dice' or 'The Hard Truth Nobody Tells You'!
-- Title #1 (High-CTR Action Hook): Bold command or direct statement.
-  Examples: 'CÓMO HABLAR PARA QUE TE ESCUCHEN #Shorts', 'DEJA DE HABLAR ASÍ SI QUIERES RESPETO #Shorts'
-- Title #2 (Curiosity / Danger Hook): Common mistake or psychological trigger.
-  Examples: 'EL ERROR SILENCIOSO QUE DESTRUYE TU PAZ #Shorts', 'POR QUÉ QUIEN CALLA SIEMPRE GANA #Shorts'
-- Title #3 (Authority / Ancient Secret Hook): Golden rule or master tactic.
-  Examples: '3 REGLAS DE MARCO AURELIO PARA CONECTAR #Shorts', 'EL SECRETO ESTOICO PARA GANAR RESPETO #Shorts'
+- Title #1 (High-CTR Action + Authority): Direct benefit + high-volume keyword.
+  Examples: 'Cómo Aplicar el Estoicismo de Marco Aurelio Cada Día #Shorts', '3 Hábitos de Estoicismo para Tu Paz Mental Diaria #Shorts'
+- Title #2 (Curiosity / Mistake Hook + Keyword): Psychological trigger + keyword.
+  Examples: 'El Error que Destruye Tu Paz Mental Según el Estoicismo #Shorts', 'Por Qué Callar Te Da Más Poder en el Estoicismo #Shorts'
+- Title #3 (Numbered / Master Rule + Keyword): Clear actionable number or rule + keyword.
+  Examples: '3 Reglas de Marco Aurelio para Control Emocional #Shorts', 'El Secreto del Estoicismo para Tener Paz Mental #Shorts'
 
 
 
-2. DESCRIPTION: Highly concise (1-2 sentences hook in {lang}) + CTA + 5 hashtags. NEVER include chapter timestamps.
+2. DESCRIPTION: 2-3 concise, high-retention sentences in {lang} starting with `primary_keyword` in the very first sentence, repeating `primary_keyword` naturally twice, + CTA + 5 hashtags. NEVER include chapter timestamps.
 
 
 
-3. HASHTAGS: Exactly 5 hashtags. Hashtag #1 MUST be #shorts (or #short). The other 4 must be relevant niche tags in {lang}.
+3. HASHTAGS: Exactly 5 hashtags. Hashtag #1 MUST be #shorts. The other 4 must be high-volume niche tags in {lang}.
 
 
 
-4. TAGS: 10-15 focused keywords in {lang} covering the core entities and topic. Total under 350 characters.
+4. TAGS: 15-20 high-volume layered keywords in {lang} (total 320-450 characters). The FIRST 4 tags MUST match phrases appearing verbatim in the Title & Description (VidIQ Triple Match).
 
 
 

@@ -7146,30 +7146,59 @@ def render_one(job_path):
 
 
 
-        elif job.get("image_provider") == "comfyui" and (is_flow_video or job.get("is_hook_motion_video")):
-            try:
-                from studio_comfyui_motion import render_comfyui_motion_for_scene
-                raw = render_comfyui_motion_for_scene(scene, bible, image, audio, silent, width=width, height=height)
-            except Exception as ad_err:
-                print(f"[ANIMATEDIFF_FALLBACK] AnimateDiff error: {ad_err}. Falling back to 2.5D camera...", flush=True)
-                from studio_color_render import color_video
-                scene_text = " ".join(filter(None, [scene.get("prompt"), scene.get("description"), scene.get("narration"), scene.get("visual_setup")]))
-                raw = color_video(image, audio, silent, width, height, camera_motion=job.get("camera_motion", "auto"), overlay_preset=job.get("atmospheric_overlay", "auto"), scene_text=scene_text)
-        elif is_flow_video:
-            try:
-                from studio_flow_video import render_flow_video_for_scene
-                raw=render_flow_video_for_scene(
-                    scene, bible, image, silent,
-                    model=job.get("flow_video_model", "Omni 1.1 Flash"),
-                    duration=job.get("flow_video_duration", 8),
-                    aspect_ratio="16:9" if width >= height else "9:16",
-                    width=width, height=height
-                )
-            except Exception as fv_err:
-                print(f"[FLOW_VIDEO_FALLBACK] Flow video error: {fv_err}. Falling back to 2.5D camera...", flush=True)
-                from studio_color_render import color_video
-                scene_text = " ".join(filter(None, [scene.get("prompt"), scene.get("description"), scene.get("narration"), scene.get("visual_setup")]))
-                raw = color_video(image, audio, silent, width, height, camera_motion=job.get("camera_motion", "auto"), overlay_preset=job.get("atmospheric_overlay", "auto"), scene_text=scene_text)
+        elif (is_flow_video or job.get("is_hook_motion_video")):
+            raw = None
+            if int(scene.get("scene_number", 0)) == 1:
+                try:
+                    import dreamina_provider
+                    dst_hook = image.parent / "dreamina_hook.mp4"
+                    if dst_hook.is_file() and dst_hook.stat().st_size > 10000:
+                        dreamina_provider.ensure_video_dimensions(dst_hook, width, height)
+                        raw = dst_hook
+                    else:
+                        hook_prompt = " ".join(filter(None, [scene.get("prompt"), scene.get("description"), scene.get("visual_setup")]))
+                        d_res = dreamina_provider.generate_hook_video(
+                            hook_prompt,
+                            dst_hook,
+                            ratio="16:9" if width >= height else "9:16",
+                            duration=int(scene.get("script_seconds", job.get("flow_video_duration", 6))),
+                            image_path=image if image.is_file() else None,
+                            target_width=width,
+                            target_height=height,
+                        )
+                        if d_res.get("ok") and dst_hook.is_file():
+                            print(f"✨ [DREAMINA_HOOK] Đã tạo clip Hook mở đầu bằng Dreamina Seedance ({d_res.get('model')}, profile={d_res.get('profile')})!", flush=True)
+                            raw = dst_hook
+                        else:
+                            print(f"[DREAMINA_HOOK_SKIP] {d_res.get('error')} -> chuyển sang phương án dự phòng...", flush=True)
+                except Exception as dr_err:
+                    print(f"[DREAMINA_HOOK_FALLBACK] {dr_err}", flush=True)
+
+            if raw is None and job.get("image_provider") == "comfyui":
+                try:
+                    from studio_comfyui_motion import render_comfyui_motion_for_scene
+                    raw = render_comfyui_motion_for_scene(scene, bible, image, audio, silent, width=width, height=height)
+                except Exception as ad_err:
+                    print(f"[ANIMATEDIFF_FALLBACK] AnimateDiff error: {ad_err}. Falling back to 2.5D camera...", flush=True)
+                    from studio_color_render import color_video
+                    scene_text = " ".join(filter(None, [scene.get("prompt"), scene.get("description"), scene.get("narration"), scene.get("visual_setup")]))
+                    raw = color_video(image, audio, silent, width, height, camera_motion=job.get("camera_motion", "auto"), overlay_preset=job.get("atmospheric_overlay", "auto"), scene_text=scene_text)
+
+            if raw is None:
+                try:
+                    from studio_flow_video import render_flow_video_for_scene
+                    raw=render_flow_video_for_scene(
+                        scene, bible, image, silent,
+                        model=job.get("flow_video_model", "Omni 1.1 Flash"),
+                        duration=job.get("flow_video_duration", 8),
+                        aspect_ratio="16:9" if width >= height else "9:16",
+                        width=width, height=height
+                    )
+                except Exception as fv_err:
+                    print(f"[FLOW_VIDEO_FALLBACK] Flow video error: {fv_err}. Falling back to 2.5D camera...", flush=True)
+                    from studio_color_render import color_video
+                    scene_text = " ".join(filter(None, [scene.get("prompt"), scene.get("description"), scene.get("narration"), scene.get("visual_setup")]))
+                    raw = color_video(image, audio, silent, width, height, camera_motion=job.get("camera_motion", "auto"), overlay_preset=job.get("atmospheric_overlay", "auto"), scene_text=scene_text)
 
 
 
@@ -11598,11 +11627,22 @@ def run(args):
 
 
         is_narrative_cinematic = any(g in (getattr(args, "genre", "") or "").lower() for g in ("drama", "western", "family_drama", "action", "mafia_thriller", "psychological_horror", "romance_melodrama", "history"))
-        if (num == 1 and getattr(args, "mode", "live") == "live"):
-            if scene_img_provider == "comfyui" and is_narrative_cinematic:
+        if (num == 1 and getattr(args, "mode", "live") == "live" and scene_img_provider != "muse_video"):
+            _dreamina_ready = False
+            try:
+                import dreamina_provider
+                d_ui = dreamina_provider.get_dreamina_ui_status()
+                if d_ui.get("logged_in") and any(int(a.get("credits") or 0) >= 72 for a in (d_ui.get("accounts") or []) if a.get("logged_in")):
+                    _dreamina_ready = True
+                    is_hook_motion_video = True
+                    print(f"\n⚡ [AUTO_HOOK_VIDEO] 🎬 Cảnh 1 là Cold Open Hook: Ưu tiên dùng Dreamina Seedance ({d_ui.get('badge')})!", flush=True)
+            except Exception:
+                pass
+            if not _dreamina_ready and scene_img_provider == "comfyui" and is_narrative_cinematic:
                 is_hook_motion_video = True
                 print(f"\n⚡ [AUTO_HOOK_VIDEO] 🎬 Cảnh 1 là Cold Open Hook (30s): Tự động dùng ComfyUI AnimateDiff SDXL tạo video chuyển động thật trên GPU nội bộ!", flush=True)
-            elif (scene_img_provider not in ("muse_video", "comfyui", "flowkit")
+            elif (not _dreamina_ready
+                and scene_img_provider not in ("muse_video", "comfyui", "flowkit")
                 and getattr(args, "image_provider", "") not in ("flowkit", "comfyui")
                 and getattr(args, "motion_mode", "ken_burns") == "flow_video"):
                 try:
