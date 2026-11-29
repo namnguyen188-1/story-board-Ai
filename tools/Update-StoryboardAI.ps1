@@ -4,7 +4,7 @@ param(
 
     [string]$InstallDir = "",
 
-    [string]$ManifestUrl = "https://raw.githubusercontent.com/anma8802-create/AI-tool/main/latest.json",
+    [string]$ManifestUrl = "https://github.com/namnguyen188-1/story-board-Ai/releases/latest/download/latest.json",
 
     [string]$FallbackManifestUrl = "https://github.com/anma8802-create/AI-tool/releases/latest/download/latest.json",
 
@@ -315,6 +315,10 @@ try {
     $assetName = "Storyboard_AI_Studio_Pro_v$latestVer.zip"
 
     $allowedUrls = @(
+
+        "https://github.com/namnguyen188-1/story-board-Ai/releases/latest/download/$assetName",
+
+        "https://github.com/namnguyen188-1/story-board-Ai/releases/download/v$latestVer/$assetName",
 
         "https://github.com/anma8802-create/AI-tool/releases/latest/download/$assetName",
 

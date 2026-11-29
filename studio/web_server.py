@@ -98,9 +98,9 @@ WEB_DIR = STUDIO_DIR / "web"
 
 # The updater and UI status check use the public GitHub update feed.
 
-APP_VERSION = "1.3.5"
+APP_VERSION = "1.4.5"
 
-UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/anma8802-create/AI-tool/main/latest.json"
+UPDATE_MANIFEST_URL = "https://github.com/namnguyen188-1/story-board-Ai/releases/latest/download/latest.json"
 
 UPDATE_FALLBACK_MANIFEST_URL = "https://github.com/anma8802-create/AI-tool/releases/latest/download/latest.json"
 
