@@ -25,7 +25,7 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT_DIR = Path("d:/STORYBOARD_AI").resolve()
 STUDIO_DIR = ROOT_DIR / "studio"
 DIST_DIR = ROOT_DIR / "dist"
-VERSION = "1.4.4"
+VERSION = "1.4.5"
 RELEASE_NAME = f"Storyboard_AI_Studio_Pro_v{VERSION}"
 TARGET_DIR = DIST_DIR / RELEASE_NAME
 
@@ -73,6 +73,19 @@ def copy_core_studio():
         ignore=shutil.ignore_patterns("*.bak", "*.log", "__pycache__", ".git*")
     )
     log_ok("Đã sao chép thư mục Web UI hoàn chỉnh.")
+
+    # 2b. Copy version.json & studio/bin (Dreamina CLI)
+    vjson = STUDIO_DIR / "version.json"
+    if vjson.is_file():
+        shutil.copy2(vjson, target_studio / "version.json")
+    if (STUDIO_DIR / "bin").is_dir():
+        shutil.copytree(
+            STUDIO_DIR / "bin",
+            target_studio / "bin",
+            dirs_exist_ok=True,
+            ignore=shutil.ignore_patterns("*.log", "*.tmp")
+        )
+        log_ok("Đã sao chép studio/bin (Dreamina CLI).")
 
     # 3. Copy Engine (FFmpeg and media binaries)
     if (STUDIO_DIR / "engine").is_dir():
@@ -351,23 +364,23 @@ def create_release_archive():
     manifest = {
         "version": VERSION,
         "release_name": RELEASE_NAME,
-        "url": f"https://github.com/anma8802-create/AI-tool/releases/download/v{VERSION}/{zip_output.name}",
-        "installer": f"https://github.com/anma8802-create/AI-tool/releases/download/v{VERSION}/{zip_output.name}",
-        "download_url": f"https://github.com/anma8802-create/AI-tool/releases/download/v{VERSION}/{zip_output.name}",
+        "url": f"https://github.com/namnguyen188-1/story-board-Ai/releases/download/v{VERSION}/{zip_output.name}",
+        "installer": f"https://github.com/namnguyen188-1/story-board-Ai/releases/download/v{VERSION}/{zip_output.name}",
+        "download_url": f"https://github.com/namnguyen188-1/story-board-Ai/releases/download/v{VERSION}/{zip_output.name}",
         "fallback_urls": [
-            f"https://github.com/namnguyen188-1/story-board-Ai/releases/download/v{VERSION}/{zip_output.name}"
+            f"https://github.com/anma8802-create/AI-tool/releases/download/v{VERSION}/{zip_output.name}"
         ],
         "bytes": file_size,
         "size_bytes": file_size,
         "sha256": sha256,
         "release_notes": [
-            "Chong trung lap tieu de YouTube: Go bo hoan toan viec ghi de tieu de mau co dinh trong seo_quality.py, bao toan 100% tieu de rieng theo tung tap phim.",
-            "Siet thoi luong trich xuat YouTube Shorts toi da <= 55 giay (shorts_extractor.py) de toi uu giu chan nguoi xem va Shorts Feed.",
-            "Tich hop pure-Python WebSocket CDP + --remote-allow-origins=* cho ChatGPT Web tren moi may.",
-            "Bo sung day du FlowKit + Tro Ly AI Kich Ban Da Ngon Ngu & Kich ban dai 5-15 phut."
+            "Tich hop Dreamina CLI (Seedance) da tai khoan xoay vong ngay trong Cai Dat He Thong AI (profiles/dreamina_accounts).",
+            "Uu tien Dreamina Hook mo dau Canh #1 va tu dong chuan hoa kich thuoc video; Google Flow chi bat khi can.",
+            "Nang cap SEO Shorts chuan VidIQ Triple Match (48-62 ky tu, Title Case tu nhien, tu khoa volume cao).",
+            "Bo sung nut Loc kich ban AI, sua popup OAuth YouTube/Dreamina va dong bo giao dien v1.4.5."
         ],
         "changelog": [
-            "v1.4.4 - 2026-11-29: Chong trung tieu de YouTube gay bop view & siet thoi luong Shorts <= 55s."
+            "v1.4.5 - 2026-11-29: Dreamina CLI da tai khoan, VidIQ Shorts SEO, nut Loc kich ban & sua OAuth."
         ]
     }
     manifest_path = DIST_DIR / "latest.json"
