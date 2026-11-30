@@ -24787,7 +24787,7 @@ window.copyTextToClipboard = async function (text) {
 
 
 
-    return !!successful;
+    if (successful) return true;
 
 
 
@@ -24799,11 +24799,18 @@ window.copyTextToClipboard = async function (text) {
 
 
 
-    return false;
-
-
-
   }
+
+  try {
+    const r = await fetch("/api/clipboard", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text })
+    });
+    if (r.ok) return true;
+  } catch (e) {}
+
+  return false;
 
 };
 

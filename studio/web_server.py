@@ -4038,6 +4038,22 @@ class StudioRequestHandler(http.server.BaseHTTPRequestHandler):
             except Exception as exc:
                 return self.end_json({"installed": False, "logged_in": False, "error": str(exc)}, 500)
 
+        if path == "/api/clipboard":
+            try:
+                text_val = str(body.get("text") or "") if isinstance(body, dict) else ""
+                if os.name == "nt":
+                    subprocess.run(
+                        ["powershell", "-NoProfile", "-Command", "$Input | Set-Clipboard"],
+                        input=text_val,
+                        text=True,
+                        encoding="utf-8",
+                        timeout=5,
+                        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000),
+                    )
+                return self.end_json({"ok": True})
+            except Exception as exc:
+                return self.end_json({"ok": False, "error": str(exc)}, 500)
+
         if path in ("/api/chatgpt/lock", "/api/chatgpt/minimize"):
             try:
                 import importlib, chatgpt_account_manager

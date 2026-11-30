@@ -233,6 +233,8 @@ def run_qt6_desktop(url: str = URL):
             s.setAttribute(QWebEngineSettings.WebAttribute.JavascriptEnabled, True)
             s.setAttribute(QWebEngineSettings.WebAttribute.LocalStorageEnabled, True)
             s.setAttribute(QWebEngineSettings.WebAttribute.PlaybackRequiresUserGesture, False)
+            s.setAttribute(QWebEngineSettings.WebAttribute.JavascriptCanAccessClipboard, True)
+            s.setAttribute(QWebEngineSettings.WebAttribute.JavascriptCanPaste, True)
             s.setAttribute(QWebEngineSettings.WebAttribute.ScrollAnimatorEnabled, True)
             s.setAttribute(QWebEngineSettings.WebAttribute.FullScreenSupportEnabled, True)
             s.setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls, True)
