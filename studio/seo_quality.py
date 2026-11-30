@@ -872,7 +872,13 @@ def ensure_high_ctr_title(val, t_type, context, idx=0):
     is_cjk_lang = any(k in lang for k in ("jap", "ja", "kor", "ko"))
 
     if is_cjk_lang or any(k in genre for k in ("jp_", "kr_")):
-        res = (clean_core or val).strip(" |:-–")[:90].strip()
+        res = (clean_core or val).strip(" |:-–")
+        res = re.sub(r'\s*\|\s*EPISODIO\s*\d*\s*$', '', res, flags=re.I).strip(" |:-–")
+        if len(res) < 18:
+            kw_cjk = re.sub(r'\s+', ' ', str(primary or series_name or "")).strip(" |:-–.,")
+            if kw_cjk and kw_cjk not in res and re.search(r'[\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]', kw_cjk):
+                res = f"{res}: {kw_cjk}"
+        res = res[:90].strip()
         if is_short and res and "#shorts" not in res.lower():
             res = f"{res[:82].strip()} #Shorts"
         return res

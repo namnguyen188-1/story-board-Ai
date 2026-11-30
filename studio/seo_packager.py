@@ -9080,9 +9080,15 @@ def generate_thumbnail_with_flow(
     if characters and isinstance(characters, list) and len(characters) > 0:
         c0 = characters[0]
         if isinstance(c0, dict):
-            c_name = c0.get("name", "protagonist")
-            c_app = c0.get("appearance") or c0.get("appearance_lock") or ""
-            c_attire = c0.get("attire") or c0.get("wardrobe_lock") or ""
+            def _flat_char(v):
+                if isinstance(v, dict):
+                    return ", ".join(f"{k}: {_flat_char(val)}" for k, val in v.items() if val)
+                if isinstance(v, list):
+                    return ", ".join(_flat_char(x) for x in v if x)
+                return str(v or "").strip()
+            c_name = _flat_char(c0.get("name", "protagonist")) or "protagonist"
+            c_app = _flat_char(c0.get("appearance") or c0.get("appearance_lock") or "")
+            c_attire = _flat_char(c0.get("attire") or c0.get("wardrobe_lock") or "")
             details = [p for p in (c_app, c_attire) if p]
             if details:
                 char_desc = f"{c_name} ({', '.join(details)[:200]})"
@@ -10415,11 +10421,17 @@ CRITICAL TITLE & VIDIQ RULES (HIGH VIEWS + SEARCH DISCOVERY):
 
 
 
+        _ep_label = {
+            "Spanish": f"EPISODIO {episode}",
+            "Vietnamese": f"TẬP {episode}",
+            "Korean": f"제{episode}화",
+            "Japanese": f"第{episode}話",
+        }.get(lang, f"EPISODE {episode}")
         format_instructions = f"""FORMAT: CINEMATIC DRAMA (MULTI-CHARACTER CONFLICT & HIGH STAKES)
 
 
 
-1. TITLES: 3 intense, conflict-driven titles in {lang} emphasizing betrayal, secrets, or life-or-death decisions. Include episode label: '... | EPISODIO {episode}'. Maximum 85 characters.
+1. TITLES: 3 intense, conflict-driven titles in {lang} emphasizing betrayal, secrets, or life-or-death decisions. Include episode label: '... | {_ep_label}'. Maximum 85 characters.
 
 
 
@@ -11799,6 +11811,16 @@ def _generate_grounded_package(root,series,episode,language,genre,custom_hook,pr
                 opening = f"Trong bộ phim Viễn Tây kịch tính (Tập {episode}), {primary or 'Silas Vane'} đứng trước lằn ranh sinh tử giữa bão tuyết để bảo vệ một lời thề danh dự."
             else:
                 opening = f"Khám phá bí mật chấn động về {primary or 'lịch sử'} (Tập {episode}): {opening[0].lower() + opening[1:] if opening else 'câu chuyện bắt đầu hé lộ.'}"
+        elif 'kor' in lang_lower or lang_lower == 'ko':
+            if is_stoic:
+                opening = f"{primary or '스토아 철학'}의 힘을 만나보세요 (제{episode}화): 감정의 흔들림을 다스리는 자가 결국 승리합니다. 오늘부터 내면의 평온을 지키는 3초의 법칙을 실천해 보세요."
+            else:
+                opening = f"{primary or '숨겨진 진실'} (제{episode}화): {opening if opening else '잊혀졌던 이야기의 막이 오릅니다.'}"
+        elif 'jap' in lang_lower or lang_lower == 'ja':
+            if is_stoic:
+                opening = f"{primary or 'ストア哲学'}の真髄（第{episode}話）：感情に流されず冷静さを保つことこそ最大の強さです。今日から心の主導権を取り戻しましょう。"
+            else:
+                opening = f"{primary or '隠された真実'}（第{episode}話）：{opening if opening else '知られざる物語が今明かされます。'}"
         else:
             if is_stoic:
                 opening = f"Discover the transformative power of {primary or 'stoicism'} (Episode {episode}): mastering your reactions under pressure is the ultimate mark of an unshakeable mind. Apply the three-second rule to reclaim control today."
@@ -11823,6 +11845,16 @@ def _generate_grounded_package(root,series,episode,language,genre,custom_hook,pr
                 synopsis = "Băng qua những hẻm núi tuyết trắng xóa và giá lạnh khắc nghiệt, một tay súng cự phách quyết định lời hứa danh dự quý hơn tính mạng, kiên cường đứng vững trước kẻ thù tàn bạo."
             else:
                 synopsis = "Câu chuyện lôi cuốn bóc tách từng lớp bằng chứng lịch sử và sự thật bị chôn vùi qua nhiều thế kỷ, mang lại cái nhìn hoàn toàn mới về những bí ẩn chưa từng được giải đáp."
+        elif 'kor' in lang_lower or lang_lower == 'ko':
+            if is_stoic:
+                synopsis = "마르쿠스 아우렐리우스와 세네카의 불멸의 지혜를 바탕으로, 왜 진정한 강함은 맞서는 것이 아니라 흔들리지 않는 평정심에서 나오는지 깊이 있게 풀어냅니다."
+            else:
+                synopsis = "시간 속에 묻혀 있던 진실과 엇갈린 감정, 그리고 인물들의 숨겨진 선택을 따라가며 깊은 여운과 통찰을 전하는 이야기입니다."
+        elif 'jap' in lang_lower or lang_lower == 'ja':
+            if is_stoic:
+                synopsis = "マルクス・アウレリウスとセネカの不滅の教えをもとに、真の強さは感情的な反発ではなく揺るぎない平静心にある理由を深く紐解きます。"
+            else:
+                synopsis = "埋もれていた真実と交錯する想い、そして登場人物たちの決断を辿り、深い余韻と新たな視点をもたらす物語です。"
         else:
             if is_stoic:
                 synopsis = "Drawing from the timeless wisdom of Marcus Aurelius and Seneca, this episode explores why true power lies in composure rather than confrontation, building an unassailable inner fortress against adversity."
@@ -11847,6 +11879,18 @@ def _generate_grounded_package(root,series,episode,language,genre,custom_hook,pr
                 {'time': '00:15', 'title': 'Khoảng Lặng Quyết Định Bản Lĩnh'},
                 {'time': '00:27', 'title': 'Làm Chủ Nội Tâm & Đúc Kết'}
             ]
+        elif 'kor' in lang_lower or lang_lower == 'ko':
+            chapters = [
+                {'time': '00:00', 'title': '도입 및 핵심 갈등'},
+                {'time': '00:15', 'title': '숨겨진 진실의 단서'},
+                {'time': '00:27', 'title': '결말과 깊은 여운'}
+            ]
+        elif 'jap' in lang_lower or lang_lower == 'ja':
+            chapters = [
+                {'time': '00:00', 'title': '導入と核心の葛藤'},
+                {'time': '00:15', 'title': '隠された真実の手がかり'},
+                {'time': '00:27', 'title': '結末と深い余韻'}
+            ]
         else:
             chapters = [
                 {'time': '00:00', 'title': 'Introduction & The Crucible'},
@@ -11854,7 +11898,13 @@ def _generate_grounded_package(root,series,episode,language,genre,custom_hook,pr
                 {'time': '00:27', 'title': 'Inner Victory & Final Truth'}
             ]
 
-    chapter_header = "MỐC THỜI GIAN & CHƯƠNG" if _is_vi_lang_sp(lang_lower) else ("CAPÍTULOS & MOMENTOS CLAVE" if _is_es_lang_sp(lang_lower) else "TIMELINE CHAPTERS")
+    chapter_header = (
+        "MỐC THỜI GIAN & CHƯƠNG" if _is_vi_lang_sp(lang_lower)
+        else ("CAPÍTULOS & MOMENTOS CLAVE" if _is_es_lang_sp(lang_lower)
+        else ("타임라인 및 챕터" if ('kor' in lang_lower or lang_lower == 'ko')
+        else ("チャプター・目次" if ('jap' in lang_lower or lang_lower == 'ja')
+        else "TIMELINE CHAPTERS")))
+    )
     desc_parts.append(chapter_header + ':\n' + '\n'.join(f"{c['time']} - {c['title']}" for c in chapters))
 
     # Adaptive Language & Genre Bullet Points
