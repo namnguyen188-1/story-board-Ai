@@ -443,22 +443,29 @@ def apply_hollywood_audio_master(source_video: Path,
         v_filters = []
         final_v = "[0:v]"
         if has_cta_video:
-            # Scale CTA overlay
+            # Scale CTA overlay, key out green screen, and shift PTS to each CTA timestamp
             is_vertical = height > width
-            cta_w = int(width * (0.85 if is_vertical else 0.40))
+            cta_w = int(width * (0.80 if is_vertical else 0.40))
             if cta_w % 2 != 0:
                 cta_w += 1
             x_pos = "(W-w)/2"
-            y_pos = "H-h-160" if is_vertical else "H-h-70"
-            v_filters.append(f"[{cta_input_idx}:v]scale={cta_w}:-1[scaled_cta]")
-
-            last_v = "[0:v]"
-            for i, t in enumerate(cta_times):
-                out_tag = f"[v_cta_{i}]"
-                enable_expr = f"between(t,{t:.2f},{t+4.5:.2f})"
-                v_filters.append(f"{last_v}[scaled_cta]overlay=x={x_pos}:y={y_pos}:enable='{enable_expr}':eof_action=pass{out_tag}")
-                last_v = out_tag
-            final_v = last_v
+            y_pos = "H-h-160" if is_vertical else "H-h-60"
+            n_cta = len(cta_times)
+            if n_cta == 1:
+                t0 = cta_times[0]
+                v_filters.append(f"[{cta_input_idx}:v]chromakey=0x00FF00:0.25:0.08,scale={cta_w}:-1,setpts=PTS-STARTPTS+{t0:.2f}/TB,format=rgba[cta_0]")
+                v_filters.append(f"[0:v][cta_0]overlay=x={x_pos}:y={y_pos}:enable='between(t,{t0:.2f},{t0+5.5:.2f})':eof_action=pass[v_cta_0]")
+                final_v = "[v_cta_0]"
+            else:
+                split_tags = "".join(f"[cta_raw_{i}]" for i in range(n_cta))
+                v_filters.append(f"[{cta_input_idx}:v]chromakey=0x00FF00:0.25:0.08,scale={cta_w}:-1,format=rgba,split={n_cta}{split_tags}")
+                last_v = "[0:v]"
+                for i, t in enumerate(cta_times):
+                    out_tag = f"[v_cta_{i}]"
+                    v_filters.append(f"[cta_raw_{i}]setpts=PTS-STARTPTS+{t:.2f}/TB[cta_{i}]")
+                    v_filters.append(f"{last_v}[cta_{i}]overlay=x={x_pos}:y={y_pos}:enable='between(t,{t:.2f},{t+5.5:.2f})':eof_action=pass{out_tag}")
+                    last_v = out_tag
+                final_v = last_v
 
         # Audio filters: Broadcast Warm Voice EQ + Dynamic Sidechain Ducking + Loudness Normalization
         a_filters = []
