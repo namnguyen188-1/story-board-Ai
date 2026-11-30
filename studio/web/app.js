@@ -24687,39 +24687,29 @@ window.copyTextToClipboard = async function (text) {
 
 
 
-  // 1. Try modern navigator.clipboard if available
-
-
-
-  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-
-
-
-    try {
-
-
-
-      await navigator.clipboard.writeText(text);
-
-
-
-      return true;
-
-
-
-    } catch (e) {
-
-
-
-      console.warn("navigator.clipboard.writeText failed, falling back to execCommand", e);
-
-
-
+  // 0. Always sync to OS clipboard via local backend when running on 127.0.0.1/localhost (QtWebEngine reliability)
+  let serverCopied = false;
+  try {
+    if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+      const r = await fetch("/api/clipboard", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text })
+      });
+      if (r.ok) serverCopied = true;
     }
+  } catch (e) {}
 
-
-
+  // 1. Try modern navigator.clipboard if available
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {
+      console.warn("navigator.clipboard.writeText failed, falling back to execCommand", e);
+    }
   }
+  if (serverCopied) return true;
 
 
 
