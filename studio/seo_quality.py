@@ -883,6 +883,36 @@ def ensure_high_ctr_title(val, t_type, context, idx=0):
     min_len = 4 if is_cjk_lang else 12
     if clean_core and len(clean_core) >= min_len and not is_placeholder:
         res = clean_core
+        if (not is_short) and (not is_cjk_lang) and len(res) < 42:
+            kw_hint = re.sub(r'\s+', ' ', str(primary or series_name or "")).strip(" |:-–.,")
+            is_vi_l = "vie" in lang or lang == "vi"
+            is_es_l = "spa" in lang or lang == "es"
+            if is_vi_l:
+                tails = [
+                    f"Bí Mật Đằng Sau {kw_hint}".strip() if kw_hint else "Sự Thật Đằng Sau Câu Chuyện",
+                    f"Điều Ít Ai Biết Về {kw_hint}".strip() if kw_hint else "Góc Khuất Chưa Từng Tiết Lộ",
+                    f"Bài Học Đắt Giá Về {kw_hint}".strip() if kw_hint else "Câu Chuyện Đầy Ám Ảnh",
+                ]
+                sep = " — " if idx == 2 else ": "
+            elif is_es_l:
+                tails = [
+                    f"La Verdad Oculta Detrás de {kw_hint}".strip() if kw_hint else "La Historia Completa Que Debes Conocer",
+                    f"Lo Que Nadie Vio Sobre {kw_hint}".strip() if kw_hint else "El Misterio Que Cambia Todo",
+                    f"Lección Clave Sobre {kw_hint}".strip() if kw_hint else "Relato Completo y Análisis",
+                ]
+                sep = " | " if idx == 2 else ": "
+            else:
+                tails = [
+                    f"The Untold Story Behind {kw_hint}".strip() if kw_hint else "The Untold Mystery & Full Story",
+                    f"What Really Happened With {kw_hint}".strip() if kw_hint else "The Hidden Truth Nobody Noticed",
+                    f"Inside {kw_hint} — Complete Documentary".strip() if kw_hint else "The Complete Documentary Story",
+                ]
+                sep = " | " if idx == 2 else ": "
+            tail = tails[idx % len(tails)]
+            if kw_hint and kw_hint.casefold() in res.casefold():
+                tail = re.sub(re.escape(kw_hint), "", tail, flags=re.I).strip(" |:-–—")
+            if tail:
+                res = f"{res}{sep}{tail}"
         max_len = 84 if is_short else 92
         if len(res) > max_len:
             cut = res[:max_len]
