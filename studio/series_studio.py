@@ -13986,7 +13986,7 @@ def parser():
 
 
 
-                   choices=["karaoke_viral","yellow_black","yellow_box","white_box","white_stroke","cyan_black","green_black","none"],
+                   choices=["karaoke_viral","yellow_black","yellow_box","white_box","white_stroke","cyan_black","green_black","soft_night","none"],
 
 
 

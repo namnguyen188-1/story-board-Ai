@@ -25,7 +25,7 @@ if hasattr(sys.stdout, "reconfigure"):
 ROOT_DIR = Path("d:/STORYBOARD_AI").resolve()
 STUDIO_DIR = ROOT_DIR / "studio"
 DIST_DIR = ROOT_DIR / "dist"
-VERSION = "1.4.5"
+VERSION = "1.4.6"
 RELEASE_NAME = f"Storyboard_AI_Studio_Pro_v{VERSION}"
 TARGET_DIR = DIST_DIR / RELEASE_NAME
 
@@ -374,13 +374,13 @@ def create_release_archive():
         "size_bytes": file_size,
         "sha256": sha256,
         "release_notes": [
-            "Tich hop Dreamina CLI (Seedance) da tai khoan xoay vong ngay trong Cai Dat He Thong AI (profiles/dreamina_accounts).",
-            "Uu tien Dreamina Hook mo dau Canh #1 va tu dong chuan hoa kich thuoc video; Google Flow chi bat khi can.",
-            "Nang cap SEO Shorts chuan VidIQ Triple Match (48-62 ky tu, Title Case tu nhien, tu khoa volume cao).",
-            "Bo sung nut Loc kich ban AI, sua popup OAuth YouTube/Dreamina va dong bo giao dien v1.4.5."
+            "Bo sung kieu phu de 'Dem khuya (Diu mat)' (soft_night) doc lap khong anh huong cac che do khac.",
+            "Sua nut Like / Dang Ky / Chuong (chromakey + setpts) hien thi chuan tren moi video.",
+            "Mo rong tu dong tieu de 16:9 (55-80 ky tu), sua SEO tieng Han/Nhat va fix loi dict nhan vat.",
+            "Mo quyen Clipboard Desktop App + /api/clipboard va tro auto-updater ve namnguyen188-1/story-board-Ai."
         ],
         "changelog": [
-            "v1.4.5 - 2026-11-29: Dreamina CLI da tai khoan, VidIQ Shorts SEO, nut Loc kich ban & sua OAuth."
+            "v1.4.6 - 2026-12-01: Phu de Dem khuya, sua CTA Sub/Like/Chuong, sua SEO Han/Nhat & Clipboard."
         ]
     }
     manifest_path = DIST_DIR / "latest.json"

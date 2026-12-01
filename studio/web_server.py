@@ -98,7 +98,7 @@ WEB_DIR = STUDIO_DIR / "web"
 
 # The updater and UI status check use the public GitHub update feed.
 
-APP_VERSION = "1.4.5"
+APP_VERSION = "1.4.6"
 
 UPDATE_MANIFEST_URL = "https://github.com/namnguyen188-1/story-board-Ai/releases/latest/download/latest.json"
 

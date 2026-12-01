@@ -76,6 +76,16 @@ SUBTITLE_STYLES = {
         "Shadow": "1.5",
         "Bold": "1",
     },
+    "soft_night": {
+        "name": "🌙 Đêm khuya (Nhỏ, dịu mắt)",
+        "PrimaryColour": "&H20DCD6CE",
+        "OutlineColour": "&H40000000",
+        "BackColour": "&H80000000",
+        "BorderStyle": "1",
+        "Outline": "1.6",
+        "Shadow": "1.0",
+        "Bold": "0",
+    },
 }
 
 
@@ -204,6 +214,10 @@ def generate_styled_ass(
 
     margin_v = max(180, int(video_height * 0.17)) if is_vertical else round(max(24, font_size * 0.95))
 
+    if subtitle_style == "soft_night":
+        font_size = max(18, int(round(font_size * 0.60)))
+        margin_v = max(120, int(video_height * 0.12)) if is_vertical else round(max(18, font_size * 0.85))
+
     cfg = SUBTITLE_STYLES.get(subtitle_style, SUBTITLE_STYLES.get("yellow_black", {}))
     is_box = str(cfg.get("BorderStyle", "1")) == "3" or "box" in subtitle_style
     border_style = "3" if is_box else "1"
@@ -211,6 +225,9 @@ def generate_styled_ass(
     outline = round(max(1.8, font_size * 0.088), 1)
     box_outline = round(max(2.0, font_size * 0.06), 1) if is_box else outline
     shadow = 0 if is_box else round(max(1.0, font_size * 0.035), 1)
+    if subtitle_style == "soft_night":
+        box_outline = float(cfg.get("Outline", "1.6"))
+        shadow = float(cfg.get("Shadow", "1.0"))
     margin_lr = round(max(24, video_width * 0.035))
 
     primary_col = cfg.get("PrimaryColour", "&H00FFFFFF")
