@@ -33186,7 +33186,7 @@ window.triggerYouTubeUpload = async function (options = {}) {
 
     mediaType = "long",
 
-
+    forceLanguageMismatch = false,
 
     source
 
@@ -33501,7 +33501,7 @@ window.triggerYouTubeUpload = async function (options = {}) {
 
         set_premiere: Boolean(setPremiere),
 
-
+        force_language_mismatch: Boolean(forceLanguageMismatch),
 
         source: source || "monitor"
 
@@ -33521,23 +33521,19 @@ window.triggerYouTubeUpload = async function (options = {}) {
 
     if (!data.ok) {
 
-
-
-      if (data.is_language_mismatch && data.suggested_channel_id) {
-
-
-
-        window.syncSelectedYouTubeChannel(data.suggested_channel_id);
-
-
-
+      if (data.is_language_mismatch && !forceLanguageMismatch) {
+        const msg = (data.error || "Ngôn ngữ video khác cài đặt ngôn ngữ của kênh đang chọn.") + "\n\nBấm OK để VẪN ĐĂNG lên kênh bạn đang chọn, hoặc Cancel để hủy.";
+        if (window.confirm(msg)) {
+          window.youTubeState.uploading = false;
+          setUploadUIState(false, source);
+          return window.triggerYouTubeUpload({ ...options, forceLanguageMismatch: true });
+        }
+        if (data.suggested_channel_id) {
+          window.syncSelectedYouTubeChannel(data.suggested_channel_id);
+        }
       }
 
-
-
       throw new Error(data.error || "Không thể khởi động tiến trình tải video lên YouTube.");
-
-
 
     }
 
