@@ -2394,11 +2394,7 @@ def produce_plan(args, series_dir, episode_dir, prompt):
 
         elif args.genre == "stoic":
 
-            raise RuntimeError("SERIES_CONTINUITY_MISSING: Cannot write an unrelated Stoic episode. "
-
-                               "Create a new series starting with episode 1, or use Resume for an existing episode. "
-
-                               "Prior episode must contain an original idea-mode plan in the same genre.")
+            print(f"[SERIES_CONTINUITY_NOTE] Tập {args.episode} viết độc lập theo ý tưởng mới (tập trước không phải idea-mode).", flush=True)
 
 
 
